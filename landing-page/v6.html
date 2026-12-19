@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WooCommerce Product Configurator - bPlugins (preview)</title>
+<link rel="canonical" href="https://bplugins.com/products/woocommerce-product-configurator/">
+<meta name="robots" content="noindex">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="3D Product Configurator for WooCommerce: shoppers recolor, personalize and price your products on a live 3D model, see them in AR, and every choice is saved to the order. Included in every 3D Viewer Pro plan.">
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/svg+xml" href="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/3d-viewer.svg">
+<style>@font-face{font-family:'Hanken Grotesk';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/hanken-grotesk-latin.woff2) format('woff2')}@font-face{font-family:'Manrope';font-style:normal;font-weight:400 800;font-display:swap;src:url(assets/fonts/manrope-latin.woff2) format('woff2')}</style>
+<style>
+/* Layout: a dark gallery of live 3D rooms (hero, hotspots, lighting studio), a sideways chapter strip, then share + AR, closing on a light band. */
+:root{
+  --bg:#07080b;
+  --panel:#111318;
+  --panel-2:#171a20;
+  --line:#23262d;
+  --text:#eef0f4;
+  --muted:#9aa0aa;
+  --dim:#5d636e;
+  --blue:#146ef5;
+  --link:#4d94ff;
+  --coral:#e8735f;
+  --green:#34c77b;
+  --paper:#f3f4f7;
+  --ink:#16181d;
+  --display:"Hanken Grotesk",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+  --ease:cubic-bezier(.2,.7,.2,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--display);font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.025em}
+p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:8px}
+.section-anchor,section[id],details[id]{scroll-margin-top:calc(var(--hdr) + 12px)}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:var(--gl);padding-right:var(--gr)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top,0px);background:rgba(7,8,11,.7);backdrop-filter:saturate(160%) blur(18px);-webkit-backdrop-filter:saturate(160%) blur(18px);border-bottom:1px solid rgba(255,255,255,.06)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:54px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;color:var(--text);white-space:nowrap}
+.nav-links{display:flex;gap:22px;margin-left:auto;font-size:14px}
+.nav-links a{color:var(--muted);text-decoration:none}
+.nav-links a:hover{color:var(--text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 20px;border-radius:999px;border:0;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s}
+.btn:active{transform:scale(.97)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:#0d5ad1}
+.btn-sm{min-height:32px;padding:5px 14px;font-size:13px}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-link{color:var(--link);font-weight:600;text-decoration:none}
+.btn-link span{text-underline-offset:4px}
+.btn-link:hover span{text-decoration:underline}
+.btn-link::after{content:" ›"}
+@media (max-width:760px){.nav-links{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding-top:calc(54px + env(safe-area-inset-top,0px) + clamp(36px,6vw,72px));text-align:center;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 40% at 50% 62%,rgba(20,110,245,.22),transparent 70%),radial-gradient(30% 25% at 70% 70%,rgba(232,115,95,.14),transparent 70%);pointer-events:none}
+.hero h1{position:relative;font-size:clamp(48px,9vw,128px);line-height:.95;letter-spacing:-.045em;font-weight:800}
+.hero h1 span{display:inline-block;animation:drop 1s var(--ease) both;animation-delay:calc(var(--i) * 140ms)}
+.hero h1 span:nth-child(3){background:linear-gradient(90deg,var(--link),#9fc1ff 40%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes drop{from{opacity:0;transform:translateY(.4em) scale(.96);filter:blur(10px)}}
+.hero .sub{position:relative;margin:18px auto 0;max-width:44ch;color:var(--muted);font-size:clamp(17px,1.6vw,21px);animation:drop 1s var(--ease) .45s both}
+.hero-stage{position:relative;height:clamp(300px,46vh,560px);margin-top:clamp(8px,2vw,24px)}
+.hero-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.hero-dots{position:relative;display:flex;justify-content:center;gap:12px;margin-top:-8px}
+.dot{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);outline:2px solid transparent;outline-offset:3px;transition:outline-color .25s,transform .25s}
+.dot[aria-pressed="true"]{outline-color:var(--text);transform:scale(1.08)}
+.hero-row{position:relative;display:flex;gap:18px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:28px;padding-bottom:clamp(64px,8vw,104px)}
+.drag-note{font-size:13px;color:var(--dim);margin-top:12px}
+
+/* shared section bits */
+.sec{padding-block:clamp(72px,10vw,136px)}
+.sec-head{max-width:720px}
+.sec-head h2{font-size:clamp(38px,5.4vw,68px);line-height:1.02;letter-spacing:-.035em;margin-top:10px}
+.sec-head p{margin-top:16px;color:var(--muted);font-size:clamp(17px,1.6vw,20px);max-width:42ch}
+.room{position:relative;margin-top:clamp(36px,5vw,56px);border-radius:32px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+@supports (animation-timeline: view()){
+  .rise{animation:rise linear both;animation-timeline:view();animation-range:entry 5% entry 65%}
+  @keyframes rise{from{opacity:0;transform:translateY(44px)}}
+}
+
+/* hotspots */
+.hot-room{height:clamp(420px,62vh,620px);background:radial-gradient(70% 60% at 50% 50%,#1a1d24,var(--panel))}
+.hot-room canvas{position:absolute;inset:0;width:100%;height:100%;outline:none}
+.pin{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:0;background:#fff;color:var(--ink);font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 0 0 0 rgba(77,148,255,.6);animation:ping 2.2s ease-out infinite;transition:opacity .3s}
+.pin.back{opacity:0;pointer-events:none}
+.pin[aria-expanded="true"]{background:var(--link);color:#fff;animation:none}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(77,148,255,.55)}100%{box-shadow:0 0 0 16px rgba(77,148,255,0)}}
+.pop{position:absolute;left:0;top:0;width:250px;padding:16px;border-radius:18px;background:rgba(17,19,24,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.12);box-shadow:0 24px 60px -20px rgba(0,0,0,.8);font-size:14px;animation:popIn .3s var(--ease)}
+@keyframes popIn{from{opacity:0}}
+.pop h4{margin:0 0 4px;font-size:16px}
+.pop p{color:var(--muted)}
+.pop .prod{display:flex;gap:12px;align-items:center;margin-top:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.05)}
+.pop .thumb{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#f5d1c6,#e8735f);flex:none}
+.pop .prod b{display:block}
+.pop .prod span{color:var(--green);font-weight:700}
+.pop .row{display:flex;gap:8px;margin-top:12px}
+.pop .row .btn{flex:1}
+.legend{position:absolute;left:20px;bottom:18px;display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);max-width:calc(100% - 40px)}
+.legend span{padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.06)}
+
+/* studio: lighting + exploded view */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) 300px;transition:background .8s}
+.studio-stage{position:relative;min-height:clamp(420px,60vh,600px)}
+.studio-stage canvas{position:absolute;inset:0;width:100%;height:100%;outline:none}
+.studio-panel{padding:26px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:22px;background:rgba(0,0,0,.25)}
+.studio-panel h3{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.envs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.env{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:transparent;cursor:pointer;text-align:left;font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px;transition:border-color .25s,background .25s}
+.env i{width:16px;height:16px;border-radius:50%;background:var(--sw);flex:none}
+.env[aria-pressed="true"]{border-color:var(--link);background:rgba(77,148,255,.12)}
+.range{margin-top:14px}
+.range input{width:100%;accent-color:var(--link)}
+.range div{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:4px}
+.tag{position:absolute;left:0;top:0;font:12px var(--mono);padding:6px 10px;border-radius:99px;background:rgba(17,19,24,.85);border:1px solid rgba(255,255,255,.14);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .3s}
+.studio-note{font-size:13px;color:var(--dim);margin-top:auto}
+@media (max-width:860px){.studio{grid-template-columns:minmax(0,1fr)}.studio-panel{border-left:0;border-top:1px solid var(--line)}.studio-stage{min-height:380px}}
+
+/* horizontal chapters */
+.hs{position:relative;height:400vh}
+.hs-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.hs-head{padding-top:calc(54px + env(safe-area-inset-top,0px))}
+.hs-track{display:flex;gap:24px;margin-top:clamp(24px,4vh,44px);padding-left:max(var(--gl), calc((100vw - 1160px) / 2 + 16px));padding-right:var(--gr);will-change:transform}
+.chap{flex:none;width:min(420px,78vw);height:min(460px,58vh);border-radius:28px;background:var(--panel);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.chap h3{font-size:clamp(24px,2.4vw,30px);line-height:1.1}
+.chap p{color:var(--muted);font-size:15px}
+.viz{margin-top:auto;border-radius:18px;background:var(--panel-2);padding:16px;font-size:13px;min-height:150px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.hs-progress{height:3px;background:var(--line);border-radius:3px;margin-top:28px;overflow:hidden;max-width:1128px;margin-inline:auto;width:calc(100% - 32px)}
+.hs-progress i{display:block;height:100%;width:100%;background:var(--link);transform-origin:left;transform:scaleX(0)}
+.mrow{display:grid;grid-template-columns:70px 1fr auto;gap:10px;align-items:center}
+.mrow b{font-weight:600}
+.mrow code{font:12px var(--mono);padding:4px 8px;border-radius:6px;background:rgba(255,255,255,.06);animation:fadeLoop 4s ease-in-out infinite;animation-delay:var(--d)}
+.mrow em{font-style:normal;color:var(--green);animation:fadeLoop 4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes fadeLoop{0%,15%{opacity:0}30%,100%{opacity:1}}
+.swatch-loop{display:flex;gap:10px;justify-content:center}
+.swatch-loop i{width:34px;height:34px;border-radius:50%;background:var(--c);animation:pick 4s infinite;animation-delay:var(--d)}
+@keyframes pick{0%,20%{box-shadow:0 0 0 0 transparent;transform:none}25%,45%{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--text);transform:scale(1.1)}50%,100%{box-shadow:none;transform:none}}
+.part{height:56px;border-radius:28px;margin:6px auto 0;width:70%;animation:recolor 4s infinite}
+@keyframes recolor{0%,24%{background:#e3dccf}25%,49%{background:#30343d}50%,74%{background:#a7c4dc}75%,100%{background:#e8735f}}
+.typing{display:flex;align-items:center;gap:8px;padding:12px;border-radius:12px;background:rgba(255,255,255,.05);font-weight:700;letter-spacing:.12em}
+.typing span{overflow:hidden;white-space:nowrap;width:0;animation:type 4s steps(2) infinite}
+.typing i{width:2px;height:18px;background:var(--link);animation:blink 1s steps(1) infinite}
+@keyframes type{0%,10%{width:0}40%,100%{width:2.4ch}}
+@keyframes blink{50%{opacity:0}}
+.ptable div{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.ptable div:last-child{border:0;font-weight:700;font-size:16px}
+.ptable .flash{animation:flash 3s infinite}
+@keyframes flash{0%,70%,100%{color:inherit}80%{color:var(--green)}}
+.order-line{padding:12px;border-radius:12px;background:rgba(255,255,255,.05);line-height:1.5}
+.order-line small{display:block;color:var(--muted)}
+.order-btn{align-self:flex-start;margin-top:8px;padding:7px 12px;border-radius:10px;background:var(--text);color:var(--ink);font-weight:700;font-size:12px;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(-3px)}}
+.cov div{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.cov div:last-child{border:0}
+.pill{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.pill.ok{background:rgba(52,199,123,.15);color:var(--green)}
+.pill.warn{background:rgba(255,179,64,.15);color:#ffb340}
+@media (max-width:760px){
+  .hs{height:auto}
+  .hs-sticky{position:static;height:auto;padding-block:72px}
+  .hs-track{flex-direction:column;transform:none!important;padding-left:var(--gl)}
+  .chap{width:100%;height:auto}
+  .hs-progress{display:none}
+}
+
+/* share + AR */
+.duo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;margin-top:clamp(36px,5vw,56px)}
+.box{border-radius:28px;background:var(--panel);border:1px solid var(--line);padding:clamp(22px,3vw,34px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.box h3{font-size:clamp(24px,2.4vw,30px)}
+.box p{color:var(--muted)}
+.share-grid{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:20px;align-items:center}
+.lbl{font-size:13px;font-weight:600;color:var(--muted);margin-bottom:8px}
+.sw-row{display:flex;gap:10px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--text);color:var(--ink);border-color:var(--text)}
+.qr{background:#fff;border-radius:16px;padding:10px}
+[data-qr] svg,.qr svg{display:block;width:100%;height:auto}
+.linkbox{display:flex;gap:8px;align-items:center;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font:13px var(--mono)}
+.linkbox code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.expiry{font-size:13px;color:var(--dim)}
+.ar-qr{width:min(220px,70%);margin:6px auto 0;position:relative}
+.ar-qr .scan{position:absolute;left:8%;right:8%;height:2px;background:var(--link);box-shadow:0 0 14px var(--link);top:12%;animation:scan 2.6s ease-in-out infinite alternate}
+@keyframes scan{to{top:86%}}
+.devices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13px;text-align:center}
+.devices div{padding:10px 6px;border-radius:12px;background:rgba(255,255,255,.05)}
+.devices b{display:block;font-size:14px}
+.devices span{color:var(--muted)}
+@media (max-width:860px){.duo{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:460px){.share-grid{grid-template-columns:minmax(0,1fr)}.share-grid .qr{width:150px}}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--text);color:var(--ink);padding:12px 18px;border-radius:14px;font-size:15px;font-weight:600;transition:opacity .3s,transform .35s var(--ease);pointer-events:none;max-width:calc(100% - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* closing light band */
+.end{background:var(--paper);color:var(--ink);text-align:center}
+.end h2{font-size:clamp(44px,7.4vw,96px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.end p{margin:18px auto 0;color:#636873;font-size:19px;max-width:36ch}
+.end .row{display:flex;justify-content:center;align-items:center;gap:20px;flex-wrap:wrap;margin-top:30px}
+.end .btn-link{color:var(--blue)}
+.end .reqs{font-size:14px;margin-top:24px}
+.foot{background:var(--paper);color:#636873;font-size:12px;line-height:1.5;border-top:1px solid #dfe2e8;padding-block:24px 36px}
+.foot ol{margin:0 0 16px;padding-left:18px;display:grid;gap:6px;max-width:74em}
+.foot a{color:var(--ink)}
+.foot-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding-top:14px;border-top:1px solid #dfe2e8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* ---------- v2: hands-on configurator ---------- */
+.v2{
+  --paper:#f3f4f7;
+  --white:#fff;
+  --ink:#16181d;
+  --muted:#636873;
+  --soft:#8a8f98;
+  --line:#dfe2e8;
+  --blue:#146ef5;
+  --blue-deep:#0d5ad1;
+  --blue-tint:#e8f0fe;
+  --coral:#e8735f;
+  --green:#1f9d55;
+  --stage:#eceef2;
+  --display:"Hanken Grotesk",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace;
+  --gl:max(16px, env(safe-area-inset-left, 0px));
+  --gr:max(16px, env(safe-area-inset-right, 0px));
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+.v2{background:var(--white);color:var(--ink)}
+.v2 h1,.v2 h2,.v2 h3{margin:0;text-wrap:balance;letter-spacing:-.02em}
+.v2 p{margin:0}
+.v2 button{font:inherit;color:inherit}
+.v2 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:9px 20px;border-radius:999px;border:0;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,transform .15s,box-shadow .2s}
+.v2 .btn:active{transform:scale(.97)}
+.v2 .btn-blue{background:var(--blue);color:var(--white)}
+.v2 .btn-blue:hover{background:var(--blue-deep)}
+.v2 .btn-line{background:var(--white);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.v2 .btn-line:hover{box-shadow:inset 0 0 0 1px #c3c8d1}
+.v2 .btn-sm{min-height:32px;padding:5px 14px;font-size:13px}
+.v2 .btn-link{color:var(--blue);font-weight:600;text-decoration:none}
+.v2 .btn-link span{text-underline-offset:4px}
+.v2 .btn-link:hover span{text-decoration:underline}
+.v2 .btn-link::after{content:" ›"}
+/* hero + configurator */
+.v2 .build{padding-block:clamp(40px,7vw,84px) clamp(56px,8vw,96px)}
+.v2 .hero-head{text-align:center;max-width:820px;margin-inline:auto}
+.v2 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.v2 .build .build-title{font-size:clamp(42px,6.6vw,84px);line-height:1.02;letter-spacing:-.035em;margin-top:10px}
+.v2 .build .build-title em{font-style:normal;color:var(--blue)}
+.v2 .hero-head p{margin:18px auto 0;max-width:42ch;font-size:clamp(17px,1.6vw,21px);color:var(--muted)}
+.v2 .load-in{animation:loadIn-v2 .9s var(--ease) both;animation-delay:var(--d,0s)}
+@keyframes loadIn-v2{from{opacity:0;transform:translateY(20px)}}
+
+.v2 .cfg{margin-top:clamp(32px,4.5vw,52px);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);background:var(--white);border-radius:28px;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.05),0 30px 80px -30px rgba(16,24,40,.25)}
+.v2 .cfg-stage{position:relative;background:radial-gradient(80% 70% at 50% 45%,#fbfbfd,var(--stage));min-height:480px}
+.v2 .cfg-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.v2 .cfg-stage canvas:focus-visible{box-shadow:inset 0 0 0 3px var(--blue)}
+.v2 .hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:13px;color:var(--muted);box-shadow:0 1px 3px rgba(0,0,0,.08);transition:opacity .5s;pointer-events:none;white-space:nowrap}
+.v2 .hint i{width:18px;height:18px;border-radius:50%;border:2px solid var(--soft);position:relative;animation:nudge-v2 1.8s ease-in-out infinite}
+@keyframes nudge-v2{0%,100%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+.v2 .hint.gone{opacity:0}
+.v2 .stage-tools{position:absolute;left:16px;top:16px;display:flex;flex-direction:column;gap:8px}
+.v2 .tool{width:38px;height:38px;border-radius:12px;border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 3px rgba(0,0,0,.1);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.v2 .tool:hover{background:var(--white)}
+.v2 .tool[aria-pressed="true"]{background:var(--ink);color:var(--white)}
+.v2 .tool.wide{width:auto;display:flex;align-items:center;gap:8px;padding:0 14px 0 10px;font-size:13px;font-weight:600}
+.v2 .cfg-stage .tag{position:absolute;left:0;top:0;font:12px var(--mono);padding:6px 10px;border-radius:99px;background:rgba(22,24,29,.86);color:var(--white);border:0;white-space:nowrap;pointer-events:none;opacity:0;transition:none}
+.v2 .no-gl .cfg-stage::after{content:"3D preview needs WebGL";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}
+
+.v2 .cfg-panel{display:flex;flex-direction:column;border-left:1px solid var(--line);min-width:0}
+.v2 .cfg-head{padding:22px 24px 14px;border-bottom:1px solid var(--line)}
+.v2 .cfg-head h2{font-size:21px}
+.v2 .cfg-head p{font-size:14px;color:var(--muted);margin-top:2px}
+.v2 .cfg-body{padding:6px 24px 10px;flex:1}
+.v2 .grp{padding:14px 0;border-bottom:1px solid #eef0f3}
+.v2 .grp:last-child{border-bottom:0}
+.v2 .grp-label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px;font-weight:600}
+.v2 .grp-label span{font-weight:500;color:var(--muted)}
+.v2 .sw-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.v2 .sw{position:relative;width:34px;height:34px;border-radius:50%;border:0;padding:0;cursor:pointer;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12);transition:transform .2s}
+.v2 .sw::after{content:"";position:absolute;inset:-5px;border-radius:50%;box-shadow:0 0 0 2px transparent;transition:box-shadow .2s}
+.v2 .sw[aria-pressed="true"]::after{box-shadow:0 0 0 2px var(--blue)}
+.v2 .sw:hover{transform:scale(1.06)}
+.v2 .seg{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.v2 .chip{padding:8px 14px;border-radius:12px;border:0;background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);font-size:14px;font-weight:600;cursor:pointer;display:flex;gap:6px;align-items:baseline}
+.v2 .chip small{font-weight:600;color:var(--blue);font-size:12px}
+.v2 .chip[aria-pressed="true"]{background:var(--blue-tint);box-shadow:inset 0 0 0 2px var(--blue)}
+.v2 .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:2px;cursor:pointer}
+.v2 .toggle input{position:absolute;opacity:0;pointer-events:none}
+.v2 .switch{width:44px;height:26px;border-radius:99px;background:#cfd3da;position:relative;transition:background .25s;flex:none}
+.v2 .switch::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--white);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.v2 .toggle input:checked + .switch{background:var(--green)}
+.v2 .toggle input:checked + .switch::after{transform:translateX(18px)}
+.v2 .toggle input:focus-visible + .switch{outline:2px solid var(--blue);outline-offset:3px}
+.v2 .field{margin-top:10px;display:flex;align-items:center;gap:10px;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);padding:0 12px;background:var(--white)}
+.v2 .field:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+.v2 .field input{flex:1;min-width:0;border:0;outline:0;padding:11px 0;font:600 16px var(--display);letter-spacing:.12em;text-transform:uppercase;background:transparent;color:var(--ink)}
+.v2 .field span{font-size:12px;color:var(--soft);font-variant-numeric:tabular-nums}
+.v2 .cfg-foot{padding:16px 24px 22px;border-top:1px solid var(--line);background:#fafbfc}
+.v2 .total{display:flex;justify-content:space-between;align-items:baseline;font-variant-numeric:tabular-nums}
+.v2 .total span:first-child{color:var(--muted);font-size:14px}
+.v2 .total strong{font-size:26px;letter-spacing:-.02em}
+.v2 .lines{font-size:13px;color:var(--muted);margin-top:4px;min-height:1.4em;font-variant-numeric:tabular-nums}
+.v2 .actions{display:flex;gap:8px;margin-top:14px}
+.v2 .actions .btn-blue{flex:1}
+.v2 .icon-btn{width:40px;height:40px;border-radius:12px;border:0;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;display:grid;place-items:center;flex:none}
+.v2 .icon-btn:disabled{opacity:.35;cursor:default}
+.v2 .kbd{font-size:12px;color:var(--soft);margin-top:10px}
+.v2 kbd{font:600 11px var(--mono);padding:2px 6px;border-radius:5px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line),0 1px 0 var(--line)}
+@media (max-width:900px){.v2 .cfg{grid-template-columns:minmax(0,1fr)}.v2 .cfg-stage{min-height:360px}.v2 .cfg-panel{border-left:0;border-top:1px solid var(--line)}}
+
+.v2 .share-pop{position:absolute;right:16px;top:16px;width:min(280px,calc(100% - 32px));background:var(--white);border-radius:20px;padding:16px;box-shadow:0 20px 60px -20px rgba(16,24,40,.35),0 0 0 1px rgba(0,0,0,.05);transform-origin:top right;animation:pop-v2 .35s var(--ease)}
+@keyframes pop-v2{from{opacity:0;transform:scale(.9)}}
+.v2 .share-pop h3{font-size:16px}
+.v2 .share-pop p{font-size:13px;color:var(--muted);margin-top:4px}
+.v2 .share-pop .qr{margin:12px auto 10px;width:150px;padding:10px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.v2 .share-link{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:10px;background:var(--paper);font:13px var(--mono);overflow:hidden}
+.v2 .share-link code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v2 .share-pop .close{position:absolute;right:10px;top:10px;width:28px;height:28px;border:0;border-radius:50%;background:var(--paper);cursor:pointer}
+.v2 [data-qr] svg{display:block;width:100%;height:auto}
+
+
+/* ---------- bPlugins site header + footer (as on bplugins.com) ---------- */
+:root{--page:1270px;--hdr:90px;--bp-font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--bp-ink:#070127;--bp-body:#485781;--bp-line:#e7edf8;--bp-orange:#ff7a00}
+@media (max-width:1100px){:root{--hdr:68px}}
+.bp-header{position:sticky;top:0;z-index:60;height:var(--hdr);background:#fff;color:var(--bp-ink);font-family:var(--bp-font);color-scheme:light;box-shadow:0 1px 0 rgba(12,13,60,.08),0 7.5px 22.5px -15px rgba(12,13,60,.18)}
+.bp-in{max-width:var(--page);height:100%;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r);display:flex;align-items:center;gap:24px}
+.bp-logo{flex:none;display:block}
+.bp-logo img{width:188px;height:38px}
+.bp-header nav{margin-inline:auto}
+.bp-menu{display:flex;align-items:center;gap:20px;margin:0;padding:0;list-style:none}
+.bp-menu > li{position:relative}
+.bp-top{display:inline-flex;align-items:center;gap:6px;padding:5px;border:0;background:none;font-family:inherit;font-size:15px;font-weight:500;line-height:1.4;color:var(--bp-ink);text-decoration:none;cursor:pointer;white-space:nowrap}
+.bp-top:hover{color:#146ef5}
+.bp-shopify{width:18px;height:18px}
+.bp-caret svg{width:9px;height:12px;display:block;transform:translateY(1px)}
+.bp-pricing{background:var(--bp-orange);color:#fff!important;font-weight:700;padding:7px 15px;border-radius:50px}
+.bp-drop{position:absolute;top:calc(100% + 18px);left:50%;min-width:220px;padding:10px;background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--bp-line),0 24px 60px -20px rgba(12,13,60,.35);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .2s,transform .2s,visibility .2s}
+.bp-drop::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}
+.bp-menu > li:hover > .bp-drop,.bp-menu > li:focus-within > .bp-drop{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.bp-drop a{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:10px;color:var(--bp-ink);font-size:14.5px;font-weight:600;text-decoration:none}
+.bp-drop a:hover{background:#f2f6fd}
+.bp-drop small{display:block;margin-top:1px;font-size:12.5px;font-weight:400;color:var(--bp-body)}
+.bp-drop img{width:34px;height:34px;flex:none}
+.bp-wide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:620px;left:-40px;transform:translate(0,8px)}
+.bp-menu > li:hover > .bp-wide,.bp-menu > li:focus-within > .bp-wide{transform:none}
+.bp-more{grid-column:1/-1;display:flex;gap:8px;margin-top:6px;padding-top:8px;border-top:1px solid var(--bp-line)}
+.bp-more a{flex:1;justify-content:center;background:#f2f6fd;color:#146ef5}
+.bp-actions{display:flex;gap:10px;flex:none}
+.bp-btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border:1px solid transparent;border-radius:11.25px;font-family:var(--bp-font);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+.bp-btn:hover{transform:translateY(-1px)}
+.bp-btn-line{background:#fff;color:var(--bp-ink);border-color:var(--bp-line)}
+.bp-btn-blue{background:#146ef5;color:#fff;box-shadow:0 13px 26px -11px rgba(20,110,245,.6)}
+.bp-burger{display:none;width:44px;height:44px;margin-left:auto;border:1px solid var(--bp-line);border-radius:11px;background:#fff;color:var(--bp-ink);place-items:center;cursor:pointer}
+.bp-burger svg{width:18px;height:18px}
+.bp-panel{position:absolute;top:100%;left:0;right:0;max-height:calc(100vh - var(--hdr));max-height:calc(100svh - var(--hdr));overflow:auto;background:#fff;border-top:1px solid var(--bp-line);padding:8px var(--gutter-r) 20px var(--gutter-l);box-shadow:0 24px 40px -24px rgba(12,13,60,.35)}
+.bp-panel > a,.bp-panel summary{display:block;padding:13px 4px;border-bottom:1px solid var(--bp-line);color:var(--bp-ink);font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+.bp-panel summary{list-style:none;display:flex;justify-content:space-between}
+.bp-panel summary::-webkit-details-marker{display:none}
+.bp-panel summary::after{content:"+";color:var(--bp-body)}
+.bp-panel details[open] summary::after{content:"–"}
+.bp-panel details a{display:block;padding:10px 4px 10px 16px;color:var(--bp-body);font-size:15px;text-decoration:none}
+.bp-panel-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+@media (max-width:1100px){.bp-header nav,.bp-actions{display:none}.bp-burger{display:grid}.bp-logo img{width:150px;height:30px}}
+
+.bp-footer{background-color:#070127;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 0,transparent 52px),repeating-linear-gradient(rgba(255,255,255,.03) 0,rgba(255,255,255,.03) 1px,transparent 0,transparent 52px),radial-gradient(311px at 0 0,rgba(20,110,245,.45),transparent 100%),radial-gradient(970px at 110% 7%,rgba(255,122,0,.3),transparent 100%),radial-gradient(970px at 92% 115%,rgba(20,110,245,.45),transparent 100%);color:#fff;font-family:var(--bp-font);font-size:15px;color-scheme:dark}
+.bp-foot-in{max-width:var(--page);margin-inline:auto;padding:94px var(--gutter-r) 0 var(--gutter-l)}
+.bp-cols{display:grid;grid-template-columns:1.45fr 1fr 1.1fr 1.3fr;gap:36px}
+.bp-about img{width:200px;height:40px}
+.bp-about p{margin-top:28px;max-width:340px;font-size:16.9px;line-height:1.78}
+.bp-social{display:flex;gap:10px;margin:30px 0 0;padding:0;list-style:none}
+.bp-social a{width:40px;height:40px;border:1px solid #fff;border-radius:50%;display:grid;place-items:center;color:#fff;transition:background .2s,color .2s}
+.bp-social a:hover{background:#fff;color:var(--bp-ink)}
+.bp-social svg{width:19px;height:19px;fill:currentColor}
+.bp-footer h3{margin:10px 0 26px;font-family:var(--bp-font);font-size:16.9px;font-weight:700;letter-spacing:0}
+.bp-links{display:grid;gap:9px;margin:0;padding:0;list-style:none;font-size:14.1px}
+.bp-footer a{color:#fff;text-decoration:none}
+.bp-footer a:hover{text-decoration:underline}
+.bp-contact p{display:flex;gap:8px;align-items:flex-start;margin-bottom:16px;font-size:14.1px;line-height:1.6}
+.bp-contact svg{width:18px;height:18px;flex:none;margin-top:2px}
+.bp-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;margin-top:94px;padding-block:24px 28px;border-top:1px solid rgba(255,255,255,.12);font-size:13.2px}
+.bp-bottom span{margin-inline:8px;opacity:.7}
+@media (max-width:960px){.bp-cols{grid-template-columns:1fr 1fr}.bp-foot-in{padding-top:64px}.bp-bottom{margin-top:56px}}
+@media (max-width:560px){.bp-cols{grid-template-columns:1fr}}
+
+
+/* ---------- page shell: bPlugins header scrolls away, the product nav sticks (Apple-style local nav) ---------- */
+:root{--gutter-l:var(--gl);--gutter-r:var(--gr)}
+.nav{position:sticky}
+.nav .wrap{height:52px}
+.brand{font-size:17px}
+.hero{padding-top:clamp(40px,6vw,80px)}
+.hero h1.eyebrow{font-size:13px;letter-spacing:.1em;font-weight:700;margin:0}
+.hero .display{position:relative;margin:10px 0 0;font-size:clamp(48px,9vw,128px);line-height:.95;letter-spacing:-.045em;font-weight:800;text-wrap:balance}
+.hero .display span{display:inline-block;animation:drop 1s var(--ease) both;animation-delay:calc(var(--i) * 140ms)}
+.hero .display span:nth-child(3){background:linear-gradient(90deg,var(--link),#9fc1ff 40%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.facts{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.facts span::before{content:"✓ ";color:var(--green)}
+.hs-head{padding-top:calc(var(--hdr) + 16px)}
+
+/* compare */
+.cmp-wrap{margin-top:clamp(32px,4vw,48px);overflow-x:auto;border-radius:28px;border:1px solid var(--line);background:var(--panel)}
+.cmp{width:100%;min-width:680px;border-collapse:collapse;font-size:15px}
+.cmp th,.cmp td{padding:18px 22px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cmp thead th:last-child{color:var(--text)}
+.cmp tbody th{font-weight:600;width:26%}
+.cmp td{color:var(--muted)}
+.cmp td:last-child{color:var(--text);background:rgba(77,148,255,.07)}
+.cmp td:last-child b{color:var(--green)}
+.after{margin-top:16px;font-size:15px;color:var(--muted)}
+.after a{color:var(--link)}
+
+/* use cases */
+.uses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
+.use{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;background:var(--panel);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s;min-width:0}
+.use:hover{border-color:#3a4150;transform:translateY(-2px)}
+.use b{font-size:18px;letter-spacing:-.01em}
+.use span{color:var(--muted);font-size:14.5px}
+.use i{margin-top:auto;padding-top:8px;font-style:normal;color:var(--link);font-weight:600;font-size:14px}
+.use i::after{content:" ›"}
+.use.alt{background:transparent;border-style:dashed}
+.sub-head{margin-top:clamp(36px,5vw,56px);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 24px}
+.sub-head h3{font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em}
+.sub-head p{color:var(--muted);font-size:15px;max-width:52ch}
+.sub-head + .uses{margin-top:20px}
+.demo{position:relative;display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--panel)) 0%,var(--panel) 55%);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s;min-width:0}
+.demo:hover{border-color:var(--c);transform:translateY(-2px)}
+.demo .ind{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--text)}
+.demo b{font-size:19px;line-height:1.2;letter-spacing:-.015em}
+.demo span:not(.ind){color:var(--muted);font-size:14.5px}
+.demo i{margin-top:auto;padding-top:8px;font-style:normal;color:var(--link);font-weight:600;font-size:14px}
+.demo i::after{content:" ↗"}
+.demo.all{background:var(--blue);border-color:var(--blue)}
+.demo.all span{color:rgba(255,255,255,.85)!important}
+.demo.all i{color:#fff}
+@media (max-width:900px){.uses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.uses{grid-template-columns:minmax(0,1fr)}}
+
+/* specs */
+.specs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(24px,4vw,64px);margin:clamp(32px,4vw,48px) 0 0}
+.specs div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.specs dt{color:var(--muted);font-size:14px;font-weight:600}
+.specs dd{margin:0;font-size:15px}
+.specs dd b{color:var(--green);font-weight:700}
+.updated{margin-top:18px;font-size:13px;color:var(--dim)}
+@media (max-width:820px){.specs{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:460px){.specs div{grid-template-columns:minmax(0,1fr);gap:4px}}
+
+/* faq */
+.faq{margin-top:clamp(28px,4vw,44px);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(18px,1.8vw,21px);font-weight:600;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23eef0f4' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 48px 22px 0;color:var(--muted);font-size:16px;max-width:64ch}
+.faq details p a{color:var(--link)}
+
+/* guarantee, inside the light closing band */
+.guar{display:flex;gap:18px;align-items:center;max-width:640px;margin:40px auto 0;padding:18px 22px;border-radius:20px;background:#fff;border:1px solid #dfe2e8;text-align:left}
+.guar .seal{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;text-align:center;background:var(--ink);color:#fff;font-size:11px;font-weight:700;line-height:1.1}
+.guar .seal b{display:block;font-size:20px}
+.guar p{margin:0!important;max-width:none!important;font-size:14.5px!important;color:#4d525c!important}
+.guar a{color:var(--blue)}
+.guar small{display:block;margin-top:6px;color:#7a808a;font-size:12.5px}
+@media (max-width:520px){.guar{flex-direction:column;align-items:flex-start}}
+
+.hero.h2{background:radial-gradient(38% 55% at 4% 32%,rgba(214,150,255,.55),transparent 70%),radial-gradient(40% 50% at 100% 0%,rgba(150,170,255,.45),transparent 70%),linear-gradient(180deg,#f1f0fc 0%,#efeefb 70%,#f5f5f7 100%);color:#12121c;color-scheme:light;text-align:left;padding-block:clamp(40px,5vw,72px) clamp(40px,5vw,64px);overflow:hidden}
+.hero.h2::before{content:none}
+.h2 .hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.h2 .eyebrow{font-size:15px;letter-spacing:.06em;font-weight:700;color:#2f5be0;text-transform:uppercase;margin:0}
+.h2 .display{margin:18px 0 0;font-size:clamp(38px,5vw,74px);line-height:1.02;letter-spacing:-.045em;font-weight:800;color:#12121c;text-wrap:balance}
+.hero.h2 .display .grad{background:linear-gradient(90deg,#e8197d 0%,#a21fe6 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2 .l1{white-space:nowrap}
+.hero.h2 .display .hpill{display:inline-grid;animation:none;place-items:center;vertical-align:middle;width:1.5em;height:.68em;margin-left:.22em;border-radius:99px;background:linear-gradient(90deg,#d61b8a,#7a1fe6);transform:translateY(-.08em)}
+.hero.h2 .display .hpill svg{width:62%;height:62%}
+.h2 .sub{margin:24px 0 0;max-width:34em;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:#4a4d5a}
+.h2 .ticks{display:flex;flex-wrap:wrap;gap:10px 26px;margin:26px 0 0;padding:0;list-style:none;font-size:16px;font-weight:600;color:#1d1e28}
+.h2 .ticks li{display:flex;align-items:center;gap:8px}
+.h2 .ticks svg{width:16px;height:16px;flex:none;color:#3a12e0}
+.h2 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.h2 .b-fill,.h2 .b-line{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 30px;border-radius:999px;font-size:17px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .2s}
+.h2 .b-fill{background:#3a12e0;color:#fff;box-shadow:0 16px 30px -14px rgba(58,18,224,.7)}
+.h2 .b-fill:hover{transform:translateY(-1px);box-shadow:0 20px 34px -14px rgba(58,18,224,.8)}
+.h2 .b-line{color:#12121c;border:1.5px solid #12121c;background:transparent}
+.h2 .b-line:hover{background:#12121c;color:#fff}
+.h2 .visual{position:relative;aspect-ratio:1;max-width:620px;width:100%;justify-self:center}
+.h2 .orb{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(60% 60% at 38% 32%,#3e6bff 0%,#2335e8 45%,#1c22c9 100%);box-shadow:0 50px 90px -40px rgba(30,40,200,.65)}
+.h2 .visual canvas{position:absolute;left:-2%;top:3%;width:104%;height:92%;display:block;outline:none}
+.h2 .dot{width:26px;height:26px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.h2 .dot[aria-pressed="true"]{outline-color:#12121c}
+.h2 .deco{position:absolute;pointer-events:none}
+.h2 .ring{width:16px;height:16px;border:2px solid #a21fe6;border-radius:50%;opacity:.7}
+.h2 .plus{width:16px;height:16px;opacity:.7}
+.h2 .plus::before,.h2 .plus::after{content:"";position:absolute;left:7px;top:0;width:2px;height:16px;background:#3a12e0}
+.h2 .plus::after{transform:rotate(90deg)}
+.h2 .grid-dots{width:96px;height:84px;background:radial-gradient(circle,#9aa0c8 1.2px,transparent 1.6px) 0 0/12px 12px;opacity:.7}
+@media (max-width:900px){.h2 .hero-grid{grid-template-columns:minmax(0,1fr)}.h2 .visual{max-width:440px}.h2 .deco{display:none}}
+@media (max-width:480px){.h2 .ticks{gap:8px 18px;font-size:15px}.h2 .b-fill,.h2 .b-line{flex:1 1 100%}}
+.v2{background:#f5f5f7}
+.v2 .cfg{background:#fff}
+
+.hero.hb{background:linear-gradient(rgba(20,110,245,.05) 1px,transparent 0) 0 0/2.75rem 2.75rem,linear-gradient(90deg,rgba(20,110,245,.05) 1px,transparent 0) 0 0/2.75rem 2.75rem,radial-gradient(90% 70% at 80% 0,rgba(20,110,245,.1) 0,rgba(255,255,255,0) 55%),#fff;color:#1e2a5a;color-scheme:light;text-align:left;font-family:var(--bp-font);padding-block:clamp(48px,6vw,88px) clamp(48px,6vw,80px);overflow:hidden}
+.hero.hb::before{content:none}
+.hb .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.hb .wrap{max-width:var(--page)}
+.hb .copy{min-width:0}
+.hb .deal{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.5rem .75rem;margin:0 0 1.25rem;padding:.45rem .9rem .45rem .45rem;border-radius:999px;background:#fff4e8;border:1px solid #ffd3a6;color:#070127;font-size:15px;font-weight:600;line-height:1.3}
+.hb .deal .t{background:linear-gradient(180deg,#ff9a3d,#ff7a00);color:#fff;border-radius:999px;padding:.3rem .7rem;font-size:12px;font-weight:800;letter-spacing:.06em}
+.hb .deal b{color:#ff7a00;font-weight:800}
+.hb .tagp{display:inline-flex;align-items:center;gap:8px;margin:0 0 1.375rem;padding:6px 12px;border-radius:999px;background:#eaf0fe;color:#146ef5;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hb .tagp::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.hb .title{color:#070127;font-family:var(--bp-font);font-size:clamp(2.5rem,1.6rem + 3vw,4.25rem);font-weight:800;letter-spacing:-1.5px;line-height:1.02;margin:0 0 1.25rem;text-wrap:balance}
+.hb .desc{color:#485781;max-width:33.75rem;margin:0;font-size:17px;line-height:1.65}
+.hb .desc strong{color:#070127;font-weight:700}
+.hb .btns{display:flex;flex-wrap:wrap;gap:.875rem;margin-top:1.75rem}
+.hb .bo,.hb .bw{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 24px;border-radius:11.25px;font-family:var(--bp-font);font-size:15px;font-weight:700;text-decoration:none;white-space:nowrap;transition:transform .15s,box-shadow .2s}
+.hb .bo{background:linear-gradient(180deg,#ff9a3d,#ff7a00);color:#fff;border:1px solid #ff7a00;box-shadow:0 13px 26px -11px rgba(255,122,0,.6)}
+.hb .bw{background:#fff;color:#070127;border:1px solid #e7edf8}
+.hb .bo:hover,.hb .bw:hover{transform:translateY(-1px)}
+.hb .micro{display:flex;flex-wrap:wrap;gap:.35rem 1.25rem;margin:.9rem 0 0;font-size:14px;font-weight:600;color:#20a050}
+.hb .glance{display:inline-flex;flex-wrap:wrap;margin:2rem 0 0;padding:0;list-style:none;border:1px solid #e7edf8;border-radius:14px;background:#fff}
+.hb .glance li{display:flex;align-items:center;gap:10px;padding:10px 16px;border-left:1px solid #e7edf8}
+.hb .glance li:first-child{border-left:0}
+.hb .glance i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--a) 14%,#fff);color:var(--a);font-style:normal;font-size:13px;font-weight:800}
+.hb .glance b{color:#070127;font-weight:800;font-size:15px}
+.hb .glance span{color:#485781;font-size:13px;white-space:nowrap}
+.hb .media{min-width:0}
+.hb .frame{background:#fff;border:1px solid rgba(20,110,245,.14);border-radius:1.125rem;box-shadow:0 2.8125rem 5.625rem -2.1875rem rgba(30,42,90,.55);overflow:hidden;position:relative}
+.hb .bar{display:flex;align-items:center;gap:.4375rem;padding:.75rem 1rem;background:linear-gradient(#fbfcfe,#f4f7fc);border-bottom:1px solid #eef2f9}
+.hb .bar span{width:.6875rem;height:.6875rem;border-radius:50%;background:#dbe4f1}
+.hb .bar span:nth-child(1){background:#ff6058}.hb .bar span:nth-child(2){background:#ffbd2e}.hb .bar span:nth-child(3){background:#28c840}
+.hb .stage{position:relative;aspect-ratio:1/1;max-height:520px;width:100%;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,#fff 0%,#eef3fb 58%,#e1e9f7 100%)}
+.hb .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;outline:none}
+.hb .chip{position:absolute;top:14px;display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(30,42,90,.1);font-size:12px;font-weight:700;color:#1e2a5a;z-index:2}
+.hb .chip.l{left:14px}.hb .chip.r{right:14px;font-weight:600;color:#485781}
+.hb .chip.l::before{content:"";width:7px;height:7px;border-radius:50%;background:#28c840}
+.hb .dock{position:absolute;left:14px;right:14px;bottom:14px;display:flex;justify-content:space-between;align-items:center;gap:10px;z-index:2}
+.hb .hv-dots{display:flex;gap:8px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(30,42,90,.12)}
+.hb .hv-dots .dot{width:24px;height:24px;outline-offset:2px}
+.hb .hv-dots .dot[aria-pressed="true"]{outline-color:#146ef5}
+.hb .cap{margin-top:14px;font-size:14px;color:#485781;text-align:center}
+@media (max-width:900px){.hb .grid{grid-template-columns:minmax(0,1fr);gap:2.25rem}.hb .media{max-width:32.5rem;width:100%;margin:0 auto}}
+@media (max-width:520px){.hb .glance{display:grid;grid-template-columns:1fr}.hb .glance li{border-left:0;border-top:1px solid #e7edf8}.hb .glance li:first-child{border-top:0}.hb .bo,.hb .bw{flex:1 1 100%}}
+
+.hero.hc{background:var(--bg);color:var(--text);text-align:center}
+.hc .display span:nth-child(3){background:linear-gradient(90deg,var(--link),#9fc1ff 40%,var(--coral));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hc .eyebrow{font-size:13px;letter-spacing:.1em;font-weight:700;color:var(--muted);margin:0}
+.hc .hv-dots{position:relative;display:flex;justify-content:center;gap:12px;margin-top:-8px}
+.hc .hv-dots .dot[aria-pressed="true"]{outline-color:var(--text)}
+
+/* ---------- section themes (review switcher): .lt = light section, .lt.alt = near-white section ---------- */
+.lt{--bg:#ffffff;--panel:#f5f5f7;--panel-2:#eceef2;--line:#e2e5ea;--text:#16181d;--muted:#5b616c;--dim:#868c96;--link:#146ef5;--green:#1f9d55;--ink:#ffffff;background:var(--bg);color:var(--text);color-scheme:light}
+.lt.alt{--bg:#f5f5f7;--panel:#ffffff;--panel-2:#f0f2f5}
+.lt.sec{padding-top:clamp(72px,10vw,136px)!important}
+.lt .hot-room{background:radial-gradient(70% 60% at 50% 50%,#ffffff,var(--panel))}
+.lt .pin{background:#16181d;color:#fff}
+.lt .pin[aria-expanded="true"]{background:var(--link)}
+.lt .pop{background:rgba(255,255,255,.96);border-color:rgba(0,0,0,.08);box-shadow:0 24px 60px -24px rgba(16,24,40,.35)}
+.lt .pop .prod{background:rgba(0,0,0,.04)}
+.lt .legend span,.lt .mrow code,.lt .typing,.lt .order-line,.lt .linkbox,.lt .devices div{background:rgba(0,0,0,.045)}
+.lt .btn-ghost{background:rgba(0,0,0,.06);color:var(--text)}
+.lt .btn-ghost:hover{background:rgba(0,0,0,.1)}
+.lt .chap,.lt .box,.lt .room,.lt .cmp-wrap,.lt .use{box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.lt .use:hover{border-color:#c9ced8}
+.lt .demo.all span{color:rgba(255,255,255,.88)!important}
+.lt .demo.all b{color:#fff}
+.lt .faq summary::after{background:rgba(0,0,0,.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2316181d' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat}
+.lt .qr{box-shadow:inset 0 0 0 1px var(--line)}
+
+.hero-switch{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:70;display:flex;flex-wrap:wrap;max-width:calc(100vw - 32px);align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:16px;background:#070127;color:#fff;font-family:var(--bp-font);font-size:13px;box-shadow:0 18px 40px -14px rgba(7,1,39,.6)}
+.hero-switch label{font-weight:700;white-space:nowrap}
+.hero-switch label[for="sec-pick"]{margin-left:6px;padding-left:12px;border-left:1px solid rgba(255,255,255,.18)}
+.hero-switch select{font:600 13px var(--bp-font);color:#070127;background:#fff;border:0;border-radius:10px;padding:8px 10px;max-width:58vw}
+.hero-switch button{width:34px;height:34px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;font-size:16px;cursor:pointer}
+.hero-switch button:hover{background:rgba(255,255,255,.22)}
+.hero-switch small{color:#aab0c8;font-size:11px;white-space:nowrap}
+@media (max-width:560px){.hero-switch small{display:none}}
+#hero-canvas,#hero-canvas-b,#hero-canvas-c,#hot-canvas,#cfg-canvas{opacity:0;transition:opacity .5s ease}
+#hero-canvas.s3-ready,#hero-canvas-b.s3-ready,#hero-canvas-c.s3-ready,#hot-canvas.s3-ready,#cfg-canvas.s3-ready{opacity:1}
+@media (prefers-reduced-motion: reduce){#hero-canvas,#hero-canvas-b,#hero-canvas-c,#hot-canvas,#cfg-canvas{transition:none}}
+.h2 .visual model-viewer{position:absolute;left:-2%;top:3%;width:104%;height:92%;display:block}
+.hb .stage model-viewer,.hero-stage model-viewer{position:absolute;inset:0;width:100%;height:100%;display:block}
+model-viewer.hero-mv{--poster-color:transparent;background:transparent;pointer-events:none;opacity:0;transition:opacity .45s ease}
+model-viewer.hero-mv.mv-ready{opacity:1}
+.hero-poster{object-fit:contain;pointer-events:none;transition:opacity .45s ease}
+.hero-poster.gone{opacity:0}
+.h2 .visual .hero-poster{position:absolute;left:-2%;top:3%;width:104%;height:92%;display:block}
+.hb .stage .hero-poster,.hero-stage .hero-poster{position:absolute;inset:0;width:100%;height:100%;display:block}
+@media (prefers-reduced-motion: reduce){model-viewer.hero-mv,.hero-poster{transition:none}}
+.v2 .chip small{color:#0f5fd6}
+.v2 .field span,.v2 .kbd,.v2 .kbd kbd{color:#676c75}
+.lt .after a{color:#0f5fd6}
+.lt dl.specs dd b{color:#157a42}
+.lt p.updated{color:#646a74}
+.demo.all{background:#0f5fd6;border-color:#0f5fd6}
+.demo.all span{color:#fff!important}
+.v2 .cfg-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:clamp(28px,4vw,44px)}
+.v2 .cfg-tabs + .cfg,.v2 .cfg-tabs ~ .cfg{margin-top:20px}
+.v2 .cfg-tab{padding:11px 20px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.v2 .cfg-tab:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.v2 .cfg-tab[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:none}
+.v2 .cfg-tab:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.v2 .cfg[hidden]{display:none}
+.v2 #cfg2-mv{position:absolute;inset:0;width:100%;height:100%;display:block;--poster-color:transparent;background:transparent;opacity:0;transition:opacity .4s ease}
+.v2 #cfg2-mv.mv-ready{opacity:1}
+.v2 .cfg2-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;transition:opacity .4s ease}
+.v2 .cfg2-poster.gone{opacity:0}
+.v2 .ar-btn{position:absolute;right:16px;top:16px}
+.v2 .cfg-credit{margin-top:14px;text-align:center;font-size:12.5px;color:#676c75}
+@media (prefers-reduced-motion: reduce){.v2 #cfg2-mv,.v2 .cfg2-poster{transition:none}}
+@media (max-width:420px){.v2 .cfg-tabs{gap:6px}.v2 .cfg-tab{padding:9px 12px;font-size:14px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a WooCommerce product configurator?", "acceptedAnswer": {"@type": "Answer", "text": "A plugin that lets shoppers choose options such as color, material, parts or personalization on the product page and see the result before buying. A 3D configurator renders those choices on an interactive 3D model instead of swapping photos."}}, {"@type": "Question", "name": "Do I need a separate 3D model for each color or variation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Upload one model and configure how each variation changes it. A variation can still use its own model if the shape is different."}}, {"@type": "Question", "name": "Which 3D file formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "GLB and glTF for the product model, and USDZ for AR on iPhone and iPad. Models compressed with Draco, Meshopt and KTX2 textures load, and the decoders are bundled with the plugin."}}, {"@type": "Question", "name": "Does AR work on iPhone without a USDZ file?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone and iPad need a USDZ file for each product, unless the “AR of the configured product” module is on. Android uses the GLB, and desktop visitors get a QR code to open AR on their phone."}}, {"@type": "Question", "name": "Can options change the price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With the Option pricing module on, each color, part, option or decal area can add a fixed amount or a percentage, with an optional sale price. The cart price is recalculated on the server."}}, {"@type": "Question", "name": "Will a 3D viewer slow down my product pages?", "acceptedAnswer": {"@type": "Answer", "text": "By default the viewer shows a light poster image and only loads the 3D model when the shopper clicks. The 3D engine only loads on pages that use it."}}, {"@type": "Question", "name": "Does it work with my theme and page builder?", "acceptedAnswer": {"@type": "Answer", "text": "It works on standard WooCommerce product pages, with a block for block themes and an Elementor widget. A shortcode places the viewer anywhere else."}}, {"@type": "Question", "name": "Is it a WordPress product configurator or WooCommerce only?", "acceptedAnswer": {"@type": "Answer", "text": "It is built for WooCommerce products. For 3D models on regular WordPress pages, use the <a href=\"https://bplugins.com/products/3d-viewer/\">3D Viewer plugin</a> by bPlugins."}}, {"@type": "Question", "name": "How do I buy it?", "acceptedAnswer": {"@type": "Answer", "text": "It’s included in every 3D Viewer Pro plan (single site, 3 sites or unlimited). Buy any Pro plan on the <a href=\"https://bplugins.com/products/3d-viewer/pricing/\">3D Viewer pricing page</a> and the configurator comes with it."}}, {"@type": "Question", "name": "Does it work with grouped or external products?", "acceptedAnswer": {"@type": "Answer", "text": "No. It supports simple and variable products."}}]}</script>
+</head>
+<body>
+
+<header class="bp-header" id="bp-header">
+  <div class="bp-in">
+    <a class="bp-logo" href="https://bplugins.com/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/logo/logo-2-dark.svg" width="188" height="38" alt="bPlugins"></a>
+    <nav aria-label="bPlugins">
+      <ul class="bp-menu">
+        <li><a href="https://bplugins.com/products/" class="bp-top">Products</a><div class="bp-drop bp-wide"><a href="https://bplugins.com/products/3d-viewer/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/3d-viewer.svg" width="34" height="34" alt="" loading="lazy"><span>3D Viewer<small>Embed 3D models with interaction</small></span></a><a href="https://bplugins.com/products/html5-video-player/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/html5-video-player.svg" width="34" height="34" alt="" loading="lazy"><span>HTML5 Video Player<small>Display videos in multiple skins</small></span></a><a href="https://bplugins.com/products/pdf-poster/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/pdf-poster.svg" width="34" height="34" alt="" loading="lazy"><span>PDF Poster<small>Show PDF files with different styles</small></span></a><a href="https://bplugins.com/products/html5-audio-player/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/html5-audio-player.svg" width="34" height="34" alt="" loading="lazy"><span>HTML5 Audio Player<small>Listen audios with awesome visuals</small></span></a><a href="https://bplugins.com/products/document-embedder/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/document-embedder.svg" width="34" height="34" alt="" loading="lazy"><span>Document Embedder<small>Embed 10+ types of documents</small></span></a><a href="https://bblockswp.com/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/b-blocks.svg" width="34" height="34" alt="" loading="lazy"><span>bBlocks<small>50+ blocks to design your website</small></span></a><a href="https://bplugins.com/products/advanced-post-block/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/advanced-post-block.svg" width="34" height="34" alt="" loading="lazy"><span>Advanced Post Block<small>Show posts in different layouts</small></span></a><a href="https://bplugins.com/products/advance-custom-html/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/advance-custom-html.svg" width="34" height="34" alt="" loading="lazy"><span>Advance Custom HTML<small>Apply custom HTML or Embed Code</small></span></a><a href="https://bplugins.com/products/voice-feedback/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/products/icons/voice-feedback.svg" width="34" height="34" alt="" loading="lazy"><span>Voice Feedback<small>Get visitors voice feedbacks</small></span></a><div class="bp-more"><a href="https://bplugins.com/free-plugins/">Free Plugins</a><a href="https://bplugins.com/products/">All Pro Plugins</a></div></div></li>
+        <li><button type="button" class="bp-top" aria-haspopup="true"><svg class="bp-shopify" viewBox="0 0 24 24" aria-hidden="true"><path fill="#95bf47" d="M15.3 3.1c-.1 0-.2-.1-.3-.1l-1 .3C13.6 2.2 13 1.8 12.2 1.8h-.1c-.3-.3-.6-.5-.9-.5-2.2 0-3.3 2.8-3.6 4.2l-1.6.5c-.5.2-.5.2-.6.6L3.8 19.9 15.9 22.2l.6-.1-1.2-19zM12.4 3.7l-1.7.5c.3-1.2.9-2.4 1.6-2.7.1.4.1 1 .1 1.6v.6zM11.1 1.9c.1 0 .2 0 .3.1-.9.4-1.8 1.5-2.2 3.6l-1.3.4c.4-1.4 1.3-4.1 3.2-4.1zm.4 9.7s-.7-.4-1.6-.4c-1.3 0-1.4.8-1.4 1 0 1.1 2.9 1.5 2.9 4.1 0 2-1.3 3.3-3 3.3-2 0-3.1-1.3-3.1-1.3l.5-1.8s1.1.9 2 .9c.6 0 .9-.5.9-.9 0-1.5-2.4-1.5-2.4-3.9 0-2 1.5-4 4.4-4 1.1 0 1.7.3 1.7.3l-.9 2.7zM12.9 3.6v-.2c0-.6-.1-1.1-.2-1.5.6.1 1 .8 1.2 1.4l-1 .3z"/><path fill="#5e8e3e" d="M16.2 3.1l-.9-.1c-.1 0-.2-.1-.3-.1v19.3l6.1-1.3L18.6 3.6c0-.1-.1-.2-.2-.2l-2.2-.3z"/></svg>Apps<span class="bp-caret"><svg viewBox="0 0 320 512" fill="currentColor" aria-hidden="true"><path d="M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z"/></svg></span></button><div class="bp-drop"><a href="https://apps.shopify.com/easy-3d-viewer"><span>3D Viewer</span></a><a href="https://apps.shopify.com/video-player-by-bplugins"><span>Video Player</span></a><a href="https://apps.shopify.com/html5-audio-player"><span>Audio Player</span></a></div></li>
+        <li><a href="https://bplugins.com/plugin-bundle/" class="bp-top">Bundle</a></li>
+        <li><a href="https://bplugins.com/lifetime-offers/" class="bp-top">LTDs</a></li>
+        <li><a href="https://bplugins.com/pricing/" class="bp-top bp-pricing">Pricing</a></li>
+        <li><button type="button" class="bp-top" aria-haspopup="true">Resources<span class="bp-caret"><svg viewBox="0 0 320 512" fill="currentColor" aria-hidden="true"><path d="M137.4 374.6c12.5 12.5 32.8 12.5 45.3 0l128-128c9.2-9.2 11.9-22.9 6.9-34.9s-16.6-19.8-29.6-19.8L32 192c-12.9 0-24.6 7.8-29.6 19.8s-2.2 25.7 6.9 34.9l128 128z"/></svg></span></button><div class="bp-drop"><a href="https://bplugins.com/blog/"><span>Blog</span></a><a href="https://bplugins.com/docs/"><span>Documentation</span></a><a href="https://bplugins.com/support/"><span>Support</span></a><a href="https://bplugins.com/contact/"><span>Contact</span></a></div></li>
+      </ul>
+    </nav>
+    <div class="bp-actions">
+      <a class="bp-btn bp-btn-line" href="https://bplugins.com/user-dashboard/">User Dashboard</a>
+      <a class="bp-btn bp-btn-blue" href="https://bplugins.com/pricing/">Get Started</a>
+    </div>
+    <button type="button" class="bp-burger" id="bp-burger" aria-expanded="false" aria-controls="bp-panel" aria-label="Menu"><svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M0 96C0 78.3 14.3 64 32 64l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 128C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32l384 0c17.7 0 32 14.3 32 32s-14.3 32-32 32L32 288c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32L32 448c-17.7 0-32-14.3-32-32s14.3-32 32-32l384 0c17.7 0 32 14.3 32 32z"/></svg></button>
+  </div>
+  <div class="bp-panel" id="bp-panel" hidden>
+    <details><summary>Products</summary><a href="https://bplugins.com/products/3d-viewer/">3D Viewer</a><a href="https://bplugins.com/products/html5-video-player/">HTML5 Video Player</a><a href="https://bplugins.com/products/pdf-poster/">PDF Poster</a><a href="https://bplugins.com/products/html5-audio-player/">HTML5 Audio Player</a><a href="https://bplugins.com/products/document-embedder/">Document Embedder</a><a href="https://bblockswp.com/">bBlocks</a><a href="https://bplugins.com/products/advanced-post-block/">Advanced Post Block</a><a href="https://bplugins.com/products/advance-custom-html/">Advance Custom HTML</a><a href="https://bplugins.com/products/voice-feedback/">Voice Feedback</a><a href="https://bplugins.com/free-plugins/">Free Plugins</a><a href="https://bplugins.com/products/">All Pro Plugins</a></details>
+    <details><summary>Apps</summary><a href="https://apps.shopify.com/easy-3d-viewer">3D Viewer</a><a href="https://apps.shopify.com/video-player-by-bplugins">Video Player</a><a href="https://apps.shopify.com/html5-audio-player">Audio Player</a></details>
+    <a href="https://bplugins.com/plugin-bundle/">Bundle</a>
+    <a href="https://bplugins.com/lifetime-offers/">LTDs</a>
+    <a href="https://bplugins.com/pricing/">Pricing</a>
+    <details><summary>Resources</summary><a href="https://bplugins.com/blog/">Blog</a><a href="https://bplugins.com/docs/">Documentation</a><a href="https://bplugins.com/support/">Support</a><a href="https://bplugins.com/contact/">Contact</a></details>
+    <div class="bp-panel-actions"><a class="bp-btn bp-btn-line" href="https://bplugins.com/user-dashboard/">User Dashboard</a><a class="bp-btn bp-btn-blue" href="https://bplugins.com/pricing/">Get Started</a></div>
+  </div>
+</header>
+
+
+<main id="top">
+  <section class="hero h2" data-hero="a" aria-label="Hero, lavender style">
+    <div class="wrap hero-grid">
+      <span class="deco ring" style="left:-3%;top:4%" aria-hidden="true"></span>
+      <span class="deco plus" style="left:47%;top:-2%" aria-hidden="true"></span>
+      <span class="deco plus" style="right:-2%;top:10%" aria-hidden="true"></span>
+      <span class="deco ring" style="right:1%;bottom:14%;width:20px;height:20px" aria-hidden="true"></span>
+      <div class="copy">
+        <h1 class="eyebrow">3D Product Configurator for WooCommerce</h1>
+        <p class="display"><span class="l1">Spin it. Build it.</span><br><span class="grad">Buy it.</span><span class="hpill" aria-hidden="true"><svg viewBox="0 0 40 20" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10h9l3-6 5 12 4-9 2 3h13"/></svg></span></p>
+        <p class="sub">Shoppers turn your product in 3D, pick colours and parts, add their initials and watch the price, then add it to the cart without leaving the product page. Every choice is saved to the order.</p>
+        <ul class="ticks"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>Included in every 3D Viewer Pro plan</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>WooCommerce 7.0+ and HPOS</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8.5 3 3 7-7"/></svg>No fee per sale</li></ul>
+        <div class="cta"><a class="b-fill" href="https://bplugins.com/products/3d-viewer/pricing/">See pricing</a><a class="b-line" href="#try">Build one ↓</a></div>
+      </div>
+      <div class="visual">
+        <span class="deco grid-dots" style="right:2%;top:6%" aria-hidden="true"></span>
+        <div class="orb" aria-hidden="true"></div>
+        <img class="hero-poster" src="assets/img/hero-sneaker-a.webp" width="543" height="480" alt="Sneaker 3D model" decoding="async" fetchpriority="high"><model-viewer id="hero-mv" class="hero-mv" src="assets/models/sneaker.glb" alt="Sneaker 3D model, turning slowly" loading="lazy" reveal="auto" auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" interaction-prompt="none" camera-orbit="-35deg 72deg 105%" environment-image="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".8" tone-mapping="neutral"></model-viewer>
+      </div>
+    </div>
+  </section>
+  <section class="hero hb" data-hero="b" hidden aria-label="Hero, bPlugins style">
+    <div class="wrap grid">
+      <div class="copy">
+        <p class="tagp">WooCommerce 3D product configurator</p>
+        <p class="title">Let Shoppers Build Your Products in 3D</p>
+        <p class="desc">Use this <strong>3D product configurator for WooCommerce</strong> to let shoppers recolor parts, pick options, add their own text or images and watch the price change on a live 3D model. Every choice is saved to the order, and shoppers can see their design in AR. No coding required.</p>
+        <div class="btns"><a class="bo" href="https://bplugins.com/products/3d-viewer/pricing/">Get Pro</a><a class="bw" href="#try">Build one ↓</a></div>
+        <p class="micro"><span>✓ Configurator included in every Pro plan</span><span>✓ Instant access after checkout</span></p>
+        <ul class="glance"><li style="--a:#146ef5"><i>1</i><span><b>1 model</b> every variation</span></li><li style="--a:#ff7a00"><i>AR</i><span><b>AR</b> no app needed</span></li><li style="--a:#20a050"><i>$0</i><span><b>$0</b> fee per sale</span></li></ul>
+      </div>
+      <div class="media">
+        <div class="frame">
+          <div class="bar" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="stage">
+            <img class="hero-poster" src="assets/img/hero-sneaker-b.webp" width="534" height="520" alt="Sneaker 3D model" decoding="async" loading="lazy"><model-viewer id="hero-mv-b" class="hero-mv" src="assets/models/sneaker.glb" alt="Sneaker 3D model, turning slowly" loading="lazy" reveal="auto" auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" interaction-prompt="none" camera-orbit="-35deg 72deg 105%" environment-image="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".8" tone-mapping="neutral"></model-viewer>
+            <span class="chip l">Live 3D · made with the Configurator</span>
+          </div>
+        </div>
+        <p class="cap">Want to try it? Build one just below.</p>
+      </div>
+    </div>
+  </section>
+  <section class="hero hc" data-hero="c" hidden aria-label="Hero, dark style">
+    <div class="wrap">
+      <p class="eyebrow" style="position:relative">3D Product Configurator for WooCommerce</p>
+      <p class="display"><span style="--i:0">Spin it.</span> <span style="--i:1">Build it.</span><br><span style="--i:2">Buy it.</span></p>
+      <p class="sub">Shoppers turn your product in 3D, make it theirs and add it to the cart, without leaving the product page. Every choice is saved to the order.</p>
+    </div>
+    <div class="hero-stage"><img class="hero-poster" src="assets/img/hero-sneaker-c.webp" width="1440" height="414" alt="Sneaker 3D model" decoding="async" loading="lazy"><model-viewer id="hero-mv-c" class="hero-mv" src="assets/models/sneaker.glb" alt="Sneaker 3D model, turning slowly" loading="lazy" reveal="auto" auto-rotate auto-rotate-delay="0" rotation-per-second="20deg" interaction-prompt="none" camera-orbit="-35deg 72deg 105%" environment-image="neutral" exposure="1.05" shadow-intensity="1" shadow-softness=".8" tone-mapping="neutral"></model-viewer></div>
+    <div class="hero-row">
+      <a class="btn btn-blue" href="https://bplugins.com/products/3d-viewer/pricing/">See pricing</a>
+      <a class="btn-link" href="#try"><span>Build one below</span></a>
+    </div>
+    <div class="facts" style="margin-top:-56px;padding-bottom:clamp(56px,7vw,88px)"><span>Included in every 3D Viewer Pro plan</span><span>WooCommerce 7.0+, HPOS and Cart/Checkout blocks</span><span>No fee per sale</span></div>
+  </section>
+
+
+  <div class="v2">
+  <section class="build" id="try">
+    <div class="wrap">
+      <div class="hero-head">
+        <p class="eyebrow load-in">Try it yourself</p>
+        <h2 class="build-title load-in" style="--d:.1s">Don't read about it.<br><em>Build one.</em></h2>
+        <p class="load-in" style="--d:.2s">This is the kind of customizer your shoppers get. Pick a product, turn it, choose the options and watch the price.</p>
+      </div>
+
+      <div class="cfg-tabs load-in" style="--d:.25s" role="tablist" aria-label="Choose a product">
+        <button class="cfg-tab" role="tab" id="tab-sofa" aria-selected="true" aria-controls="cfg2" data-p="sofa">Velvet sofa</button>
+        <button class="cfg-tab" role="tab" id="tab-ring" aria-selected="false" aria-controls="cfg2" tabindex="-1" data-p="ring">Engagement ring</button>
+        <button class="cfg-tab" role="tab" id="tab-hp" aria-selected="false" aria-controls="cfg" tabindex="-1">Headphones</button>
+      </div>
+
+      <div class="cfg load-in" style="--d:.3s" id="cfg" role="tabpanel" aria-labelledby="tab-hp" hidden>
+        <div class="cfg-stage" id="cfg-stage">
+          <canvas id="cfg-canvas" aria-label="Demo headphones in 3D. Drag or use the arrow keys to turn them."></canvas>
+          <span class="tag" data-a="cupR" aria-hidden="true">cup_right</span>
+          <span class="tag" data-a="cushL" aria-hidden="true">cushion_left</span>
+          <span class="tag" data-a="head" aria-hidden="true">headband</span>
+          <span class="tag" data-a="yokeL" aria-hidden="true">yoke_left</span>
+          <div class="stage-tools">
+            <button class="tool wide" id="t-explode" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Take it apart</span></button>
+            <button class="tool" id="t-reset" title="Reset view" aria-label="Reset view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button>
+          </div>
+          <div class="hint" id="hint"><i></i>Drag to turn</div>
+          <div class="share-pop" id="cfg-share-pop" hidden>
+            <button class="close" id="cfg-share-close" aria-label="Close">✕</button>
+            <h3>Share this design</h3>
+            <p>On a real store, this link reopens the product with every choice. Here it opens the live demo.</p>
+            <div class="qr" id="cfg-share-qr" data-qr-live></div>
+            <div class="share-link"><code id="cfg-share-code">example.com/?wc3d=…</code><button class="btn btn-sm btn-line" id="cfg-share-copy">Copy</button></div>
+          </div>
+        </div>
+        <div class="cfg-panel">
+          <div class="cfg-head"><h2>Over-ear headphones</h2><p>Demo product · from $249.00</p></div>
+          <div class="cfg-body">
+            <div class="grp">
+              <div class="grp-label">Ear cups <span id="l-cup">Sand</span></div>
+              <div class="sw-row" role="group" aria-label="Ear cup finish" data-group="cup"></div>
+            </div>
+            <div class="grp">
+              <div class="grp-label">Headband <span id="l-band">Ivory</span></div>
+              <div class="sw-row" role="group" aria-label="Headband color" data-group="band"></div>
+            </div>
+            <div class="grp">
+              <div class="grp-label">Cushions</div>
+              <div class="seg" role="group" aria-label="Cushions" data-group="cushion"></div>
+            </div>
+            <div class="grp">
+              <label class="toggle"><span class="grp-label" style="margin:0">Steel trim ring</span><input type="checkbox" id="trim" checked><span class="switch"></span></label>
+            </div>
+            <div class="grp">
+              <div class="grp-label">Engraving <span>+$10.00</span></div>
+              <label class="field"><input id="engrave" maxlength="3" placeholder="Your initials" autocomplete="off" aria-label="Engraving, up to 3 characters"><span id="engrave-count">0/3</span></label>
+            </div>
+          </div>
+          <div class="cfg-foot">
+            <div class="total"><span>Total</span><strong id="total">$249.00</strong></div>
+            <div class="lines" id="lines">Base price</div>
+            <div class="actions">
+              <button class="icon-btn" id="undo" aria-label="Undo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+              <button class="icon-btn" id="redo" aria-label="Redo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+              <button class="icon-btn" id="cfg-share" aria-label="Share design"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+              <button class="btn btn-blue" id="add">Add to cart</button>
+            </div>
+            <p class="kbd"><kbd>Ctrl</kbd> <kbd>Z</kbd> to undo, <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> to redo, up to 50 steps.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cfg load-in" style="--d:.3s" id="cfg2" role="tabpanel" aria-labelledby="tab-sofa">
+        <div class="cfg-stage" id="cfg2-stage">
+          <img class="cfg2-poster" id="cfg2-poster" alt="" decoding="async" loading="lazy" width="668" height="480">
+          <model-viewer id="cfg2-mv" camera-controls touch-action="pan-y" interaction-prompt="none" disable-pan
+            auto-rotate auto-rotate-delay="2500" rotation-per-second="16deg" environment-image="neutral" exposure="1.05"
+            shadow-intensity="1" shadow-softness=".9" tone-mapping="neutral" ar ar-modes="webxr scene-viewer quick-look" ar-placement="floor">
+            <div slot="progress-bar"></div>
+            <button slot="ar-button" class="tool wide ar-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m12 12 8-4.5M12 12v9M12 12 4 7.5"/></svg><span>View in AR</span></button>
+          </model-viewer>
+          <div class="stage-tools"><button class="tool" id="t2-reset" title="Reset view" aria-label="Reset view"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></svg></button></div>
+          <div class="hint" id="hint2"><i></i>Drag to turn</div>
+        </div>
+        <div class="cfg-panel">
+          <div class="cfg-head"><h2 id="c2-name">Velvet sofa</h2><p id="c2-sub"></p></div>
+          <div class="cfg-body" id="c2-body"></div>
+          <div class="cfg-foot">
+            <div class="total"><span>Total</span><strong id="c2-total"></strong></div>
+            <div class="lines" id="c2-lines">Base price</div>
+            <div class="actions">
+              <button class="icon-btn" id="c2-undo" aria-label="Undo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+              <button class="icon-btn" id="c2-redo" aria-label="Redo" disabled><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+              <button class="icon-btn" id="c2-share" aria-label="Copy a link to this design"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+              <button class="btn btn-blue" id="c2-add">Add to cart</button>
+            </div>
+            <p class="kbd"><kbd>Ctrl</kbd> <kbd>Z</kbd> to undo, <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Z</kbd> to redo, up to 50 steps.</p>
+          </div>
+        </div>
+      </div>
+      <p class="cfg-credit">3D models: “Glam Velvet Sofa” © 2020 Wayfair, LLC and “Materials Variants Shoe” © 2020 Shopify, Inc., from the Khronos glTF sample assets, CC BY 4.0.</p>
+    </div>
+  </section>
+  </div>
+  <section class="sec" id="hotspots">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="eyebrow">Hotspots</p>
+        <h2>Let the product do the talking.</h2>
+        <p>Click on the model to pin a note, a link or another product with its price and Add to cart. Try the pins below.</p>
+      </div>
+      <div class="room hot-room rise" id="hot-room">
+        <canvas id="hot-canvas" aria-label="Demo headphones with three hotspots"></canvas>
+        <button class="pin" data-pin="cushL" aria-expanded="false" aria-label="Info hotspot: cushions">i</button>
+        <button class="pin" data-pin="head" aria-expanded="false" aria-label="Product hotspot: spare headband">+</button>
+        <button class="pin" data-pin="cupR" aria-expanded="false" aria-label="Link hotspot: care guide">↗</button>
+        <div class="legend" aria-hidden="true"><span>i · Information</span><span>+ · WooCommerce product</span><span>↗ · External link</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hs" id="chapters">
+    <div class="hs-sticky">
+      <div class="wrap hs-head">
+        <p class="eyebrow">From model to order</p>
+        <h2 style="font-size:clamp(34px,4.6vw,58px);line-height:1.04;letter-spacing:-.035em;margin-top:8px">Six things that happen along the way.</h2>
+      </div>
+      <div class="hs-track" id="hs-track">
+        <article class="chap"><p class="eyebrow">Variations</p><h3>One model for every variation.</h3><p>Auto-map pairs attribute values with mesh names, then applies them in one click.</p>
+          <div class="viz"><div class="mrow"><b>Coral</b><code style="--d:0s">Fabric_Coral</code><em style="--d:0s">✓</em></div><div class="mrow"><b>Teal</b><code style="--d:.4s">Fabric_Teal</code><em style="--d:.4s">✓</em></div><div class="mrow"><b>Walnut</b><code style="--d:.8s">Legs_Walnut</code><em style="--d:.8s">✓</em></div></div></article>
+        <article class="chap"><p class="eyebrow">Customizer</p><h3>Shoppers recolor the parts you allow.</h3><p>Your palette, a free color picker if you want it, and friendly names for each part.</p>
+          <div class="viz"><div class="swatch-loop"><i style="--c:#e3dccf;--d:0s"></i><i style="--c:#30343d;--d:1s"></i><i style="--c:#a7c4dc;--d:2s"></i><i style="--c:#e8735f;--d:3s"></i></div><div class="part"></div></div></article>
+        <article class="chap"><p class="eyebrow">Personalization</p><h3>Their text or image, on the model.</h3><p>Nine fonts, your colors and limits, and a price per area. Shoppers move, resize and rotate it.</p>
+          <div class="viz"><div class="typing"><span>JR</span><i></i></div><p style="font-size:13px">Engraving · right ear cup · +$10.00</p></div></article>
+        <article class="chap"><p class="eyebrow">Pricing</p><h3>A live total for every pick.</h3><p>Fixed or percentage charges, sale prices, and a total your server recalculates.</p>
+          <div class="viz ptable"><div><span>Product</span><span>$249.00</span></div><div><span>Options</span><span class="flash">+$25.00</span></div><div><span>Total</span><span class="flash">$274.00</span></div></div></article>
+        <article class="chap"><p class="eyebrow">Orders</p><h3>Know exactly what to make.</h3><p>Every choice lands on the order line, with a 3D preview of what the customer built.</p>
+          <div class="viz"><div class="order-line">Over-ear headphones × 1<small>3D Customization: Cups Coral · Cushions Knit · Engraving “JR”</small></div><span class="order-btn">View 3D Preview</span></div></article>
+        <article class="chap"><p class="eyebrow">Coverage</p><h3>See what each product is missing.</h3><p>Filter by missing AR files, posters or oversized models, and fix them in bulk.</p>
+          <div class="viz cov"><div><span>Lounge Chair</span><span class="pill ok">Ready</span></div><div><span>Custom Sneaker</span><span class="pill warn">No iOS AR file</span></div><div><span>Desk Lamp</span><span class="pill warn">No poster</span></div></div></article>
+      </div>
+      <div class="hs-progress" aria-hidden="true"><i id="hs-bar"></i></div>
+    </div>
+  </section>
+
+  <section class="sec" id="share">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="eyebrow">Share and AR</p>
+        <h2>Send it. Then see it in the room.</h2>
+      </div>
+      <div class="duo">
+        <div class="box rise">
+          <h3>A link that reopens their design.</h3>
+          <p>Shoppers get a short link and a QR code. Signed-in customers can also keep designs in My Account. Build one:</p>
+          <div class="share-grid">
+            <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+              <div><div class="lbl">Finish</div><div class="sw-row" id="share-sw">
+                <button class="dot" style="--c:#e3dccf" data-v="SND" aria-label="Sand" aria-pressed="false"></button>
+                <button class="dot" style="--c:#30343d" data-v="GRP" aria-label="Graphite" aria-pressed="true"></button>
+                <button class="dot" style="--c:#a7c4dc" data-v="GLC" aria-label="Glacier" aria-pressed="false"></button>
+                <button class="dot" style="--c:#e8735f" data-v="CRL" aria-pressed="false" aria-label="Coral"></button>
+              </div></div>
+              <div><div class="lbl">Link lasts</div><div class="chips" id="share-life">
+                <button class="chip" data-d="30" aria-pressed="false">30 days</button><button class="chip" data-d="90" aria-pressed="true">90 days</button><button class="chip" data-d="182" aria-pressed="false">6 months</button><button class="chip" data-d="365" aria-pressed="false">1 year</button><button class="chip" data-d="0" aria-pressed="false">Never</button>
+              </div></div>
+            </div>
+            <div class="qr" id="share-qr" role="img" aria-label="QR code for the example design link"></div>
+          </div>
+          <div class="linkbox"><code id="share-link">example.com/?wc3d=…</code><button class="btn btn-sm btn-ghost" id="copy">Copy</button></div>
+          <p class="expiry" id="expiry"></p>
+        </div>
+        <div class="box rise">
+          <h3>AR with no app to install.</h3>
+          <p>Quick Look on iPhone and iPad, Scene Viewer on Android, a QR code on desktop. Scan this one to open the live demo on your phone.<sup>1</sup></p>
+          <a class="ar-qr" href="https://3d-viewer.bplugins.com/product/custom-sneaker/" target="_blank" rel="noopener"><span class="qr" data-qr="https://3d-viewer.bplugins.com/product/custom-sneaker/" style="display:block" role="img" aria-label="QR code that opens the live demo"></span><i class="scan" aria-hidden="true"></i></a>
+          <div class="devices"><div><b>iPhone, iPad</b><span>Quick Look</span></div><div><b>Android</b><span>Scene Viewer</span></div><div><b>Desktop</b><span>QR code</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="compare">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="eyebrow">Compare</p>
+        <h2>Photos, 2D layers or 3D.</h2>
+        <p>How a live 3D configurator compares with product photos and 2D layered-image configurators.</p>
+      </div>
+      <div class="cmp-wrap rise">
+        <table class="cmp">
+          <thead><tr><th scope="col"><span class="sr" style="position:absolute;left:-9999px">Question</span></th><th scope="col">Product photos</th><th scope="col">2D layered images</th><th scope="col">3D Product Configurator</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Shopper sees every combination</th><td>Only the photographed ones</td><td>Only pre-made layers</td><td><b>Yes</b>, rendered live</td></tr>
+            <tr><th scope="row">Rotate and zoom</th><td>No</td><td>No</td><td><b>Yes</b></td></tr>
+            <tr><th scope="row">View in AR</th><td>No</td><td>No</td><td><b>Yes</b>: iPhone, iPad, Android and a desktop QR code</td></tr>
+            <tr><th scope="row">Adding a new color or option</th><td>A new photo shoot</td><td>A new image set</td><td>A color value or texture in the editor</td></tr>
+            <tr><th scope="row">Order shows the exact build</th><td>No</td><td>Usually as text</td><td>Text, a snapshot and an interactive 3D preview</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="after">Comparing with hosted 3D configurator platforms? See <a href="https://bplugins.com/3d-product-configurator/">3D product configurator software</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="uses" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="eyebrow">Explore by use case</p>
+        <h2>One plugin, many kinds of products.</h2>
+      </div>
+      <div class="sub-head">
+        <h3>Try a live demo for your industry</h3>
+        <p>Each one is a live configurator on our demo site. Pick options, watch the price, share the design and open it in AR. <a class="btn-link" href="https://3d-viewer.bplugins.com/product/custom-sneaker/" target="_blank" rel="noopener"><span>Start with the custom sneaker demo</span></a></p>
+      </div>
+      <div class="uses demos"><a class="demo" href="https://3d-viewer.bplugins.com/demo-configurator-furniture-loma-linden/" target="_blank" rel="noopener" style="--c:#c49a6c"><span class="ind">Furniture</span><b>Three woods. One chair. Your floor.</b><span>Walnut and ebony priced as add-ons, AR at real size and a dimensions viewer.</span><i>Open the live demo</i></a><a class="demo" href="https://3d-viewer.bplugins.com/demo-configurator-interiors-atelier-norde/" target="_blank" rel="noopener" style="--c:#8e7cc3"><span class="ind">Interiors</span><b>Five velvets. One sofa. One file.</b><span>Swap a curved sofa between five fabrics, with a running total, sharing and AR.</span><i>Open the live demo</i></a><a class="demo" href="https://3d-viewer.bplugins.com/demo-configurator-jewellery-aurelle-atelier/" target="_blank" rel="noopener" style="--c:#e3c26b"><span class="ind">Jewellery</span><b>Design your solitaire ring.</b><span>Four metals and four stones, a live price, a share link and QR code, and AR.</span><i>Open the live demo</i></a><a class="demo" href="https://3d-viewer.bplugins.com/demo-configurator-watches-aurelle-atelier/" target="_blank" rel="noopener" style="--c:#a7c4dc"><span class="ind">Watches</span><b>Four watch colourways. One link.</b><span>Four colourways in one 3D model, a price ledger, saved designs and AR.</span><i>Open the live demo</i></a><a class="demo" href="https://3d-viewer.bplugins.com/demo-configurator-eyewear-northpaw-supply/" target="_blank" rel="noopener" style="--c:#7fb69a"><span class="ind">Eyewear</span><b>Build your pair, one pick at a time.</b><span>Four option groups. The tint row appears only for tinted or polarised lenses.</span><i>Open the live demo</i></a><a class="demo" href="https://3d-viewer.bplugins.com/demo-configurator-auto-apex-line/" target="_blank" rel="noopener" style="--c:#e8735f"><span class="ind">Automotive</span><b>Pick the car paint. Every view keeps up.</b><span>Three paints as material variants, with four camera views that repaint as you pick.</span><i>Open the live demo</i></a><a class="demo" href="https://3d-viewer.bplugins.com/demo-configurator-lighting-lumen-row/" target="_blank" rel="noopener" style="--c:#f2a65a"><span class="ind">Lighting</span><b>Build the lamp. Your order keeps it in 3D.</b><span>A copper lamp in four finishes, and what the cart, order and admin receive.</span><i>Open the live demo</i></a><a class="demo" href="https://3d-viewer.bplugins.com/demo-configurator-fitness-ironwood/" target="_blank" rel="noopener" style="--c:#4d94ff"><span class="ind">Personalised gifts</span><b>Your name on the bottle.</b><span>Add a name or logo, pick a font and colour, size and rotate it: +$6.00 on the total.</span><i>Open the live demo</i></a><a class="demo all" href="https://3d-viewer.bplugins.com/industry-demos/" target="_blank" rel="noopener"><b>56 live demos by industry</b><span>Furniture, jewellery, clinics, CAD, museums, real estate and more, on the 3D Viewer demo site.</span><i>See all industry demos</i></a></div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="eyebrow">Tech specs</p>
+        <h2>Requirements and compatibility.</h2>
+      </div>
+      <dl class="specs">
+        <div><dt>What it is</dt><dd>A WordPress plugin that adds a 3D product configurator to WooCommerce product pages</dd></div>
+        <div><dt>WordPress</dt><dd>6.2 or later (tested up to 7.0)</dd></div>
+        <div><dt>Shoppers can</dt><dd>Recolor parts, show or hide parts, pick options, add text or images, view in AR</dd></div>
+        <div><dt>WooCommerce</dt><dd>7.0 or later (tested up to 10.9), HPOS and the Cart and Checkout blocks</dd></div>
+        <div><dt>Model formats</dt><dd>GLB and glTF; USDZ for iPhone and iPad AR; Draco, Meshopt and KTX2 compressed models load</dd></div>
+        <div><dt>PHP</dt><dd>7.4 or later</dd></div>
+        <div><dt>Option prices</dt><dd>Fixed or percentage, with sale prices, recalculated on the server</dd></div>
+        <div><dt>Product types</dt><dd>Simple and variable products</dd></div>
+        <div><dt>Orders get</dt><dd>Every choice on the order line, a 3D preview and an optional snapshot picture</dd></div>
+        <div><dt>Page builders</dt><dd>Shortcode <code style="font:13px var(--mono)">[wc3d_viewer]</code>, a block for block themes and an Elementor widget</dd></div>
+        <div><dt>Placements</dt><dd>Main image, first gallery slide, “View in 3D” popup, “3D View” tab, or shortcode only</dd></div>
+        <div><dt>Licensing</dt><dd><b>Included in every 3D Viewer Pro plan</b> (single site, 3 sites or unlimited), with every feature</dd></div>
+      </dl>
+      <p class="updated">Plugin version 1.1.0 · Page updated 3 December 2026</p>
+    </div>
+  </section>
+
+  <section class="sec" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq"><details><summary>What is a WooCommerce product configurator?</summary><p>A plugin that lets shoppers choose options such as color, material, parts or personalization on the product page and see the result before buying. A 3D configurator renders those choices on an interactive 3D model instead of swapping photos.</p></details><details><summary>Do I need a separate 3D model for each color or variation?</summary><p>No. Upload one model and configure how each variation changes it. A variation can still use its own model if the shape is different.</p></details><details><summary>Which 3D file formats are supported?</summary><p>GLB and glTF for the product model, and USDZ for AR on iPhone and iPad. Models compressed with Draco, Meshopt and KTX2 textures load, and the decoders are bundled with the plugin.</p></details><details><summary>Does AR work on iPhone without a USDZ file?</summary><p>iPhone and iPad need a USDZ file for each product, unless the “AR of the configured product” module is on. Android uses the GLB, and desktop visitors get a QR code to open AR on their phone.</p></details><details><summary>Can options change the price?</summary><p>Yes. With the Option pricing module on, each color, part, option or decal area can add a fixed amount or a percentage, with an optional sale price. The cart price is recalculated on the server.</p></details><details><summary>Will a 3D viewer slow down my product pages?</summary><p>By default the viewer shows a light poster image and only loads the 3D model when the shopper clicks. The 3D engine only loads on pages that use it.</p></details><details><summary>Does it work with my theme and page builder?</summary><p>It works on standard WooCommerce product pages, with a block for block themes and an Elementor widget. A shortcode places the viewer anywhere else.</p></details><details><summary>Is it a WordPress product configurator or WooCommerce only?</summary><p>It is built for WooCommerce products. For 3D models on regular WordPress pages, use the <a href="https://bplugins.com/products/3d-viewer/">3D Viewer plugin</a> by bPlugins.</p></details><details><summary>How do I buy it?</summary><p>It’s included in every 3D Viewer Pro plan (single site, 3 sites or unlimited). Buy any Pro plan on the <a href="https://bplugins.com/products/3d-viewer/pricing/">3D Viewer pricing page</a> and the configurator comes with it.</p></details><details><summary>Does it work with grouped or external products?</summary><p>No. It supports simple and variable products.</p></details></div>
+    </div>
+  </section>
+  <section class="sec end">
+    <div class="wrap rise">
+      <h2>Let them<br>build it.</h2>
+      <p>Included in every 3D Viewer Pro plan, with every feature. There are no tiers to compare.</p>
+      <div class="row">
+        <a class="btn btn-blue" href="https://bplugins.com/products/3d-viewer/pricing/">See Pro pricing</a>
+        <a class="btn-link" href="https://3d-viewer.bplugins.com/product/custom-sneaker/" target="_blank" rel="noopener"><span>Try the live demo</span></a>
+      </div>
+      <p class="reqs">WordPress 6.2+ · PHP 7.4+ · WooCommerce 7.0+ · Simple and variable products</p>
+      <div class="guar"><span class="seal" aria-hidden="true"><span><b>14</b>DAYS</span></span><p><strong style="color:var(--ink)">14-day money-back guarantee on full-price purchases.</strong> If the plugin doesn’t work as described and our support team can’t fix it, ask for a full refund within 14 days. Purchases made during a sale are non-refundable. <a href="https://bplugins.com/refund-policy/">Read our Refund Policy</a>.<small>Abu Hayat · Founder, bPlugins</small></p></div>
+    </div>
+  </section>
+</main>
+
+<aside class="foot" aria-label="Notes">
+  <div class="wrap">
+    <ol>
+      <li>On iPhone and iPad, AR uses a USDZ file you upload, or the “AR of the configured product” module. On Android the AR file is built in the browser and kept on your own server for up to 24 hours.</li>
+      <li>The headphones on this page are an original demo design, drawn in code in your browser. They are not a real product, and prices, links and product names in the examples are made up. The lighting here imitates the plugin's presets.</li>
+      <li>WordPress is a trademark of the WordPress Foundation. WooCommerce is a trademark of Automattic Inc. iPhone, iPad and Quick Look are trademarks of Apple Inc. Android and Scene Viewer are trademarks of Google LLC. Other names are the property of their owners. Their use here describes compatibility and does not imply endorsement.</li>
+    </ol>
+  </div>
+</aside>
+
+<footer class="bp-footer">
+  <div class="bp-foot-in">
+    <div class="bp-cols">
+      <div class="bp-about">
+        <a href="https://bplugins.com/"><img src="https://bplugins.com/wp-content/themes/b-technologies/assets/images/logo/logo-2.svg" width="200" height="40" alt="bPlugins" loading="lazy"></a>
+        <p>We develop plugins and blocks for WordPress. Our focus is on out-of-the-box features and functionalities rather than large-scale projects. We are here to help small businesses and blog sites that use WordPress.</p>
+        <ul class="bp-social"><li><a href="https://x.com/b_plugins/" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.982 10.622 20.54 3h-1.554l-5.693 6.618L8.745 3H3.5l6.876 10.007L3.5 21h1.554l6.012-6.989L15.868 21h5.245l-7.131-10.378Zm-2.128 2.474-.697-.997-5.543-7.93H8l4.474 6.4.697.996 5.815 8.318h-2.387l-4.745-6.787Z"/></svg></a></li><li><a href="https://www.facebook.com/bPluginsLLC/" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12c0 5 3.7 9.1 8.4 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7C18.3 21.1 22 17 22 12c0-5.5-4.5-10-10-10z"/></svg></a></li><li><a href="https://www.linkedin.com/company/bplugins" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.7,3H4.3C3.582,3,3,3.582,3,4.3v15.4C3,20.418,3.582,21,4.3,21h15.4c0.718,0,1.3-0.582,1.3-1.3V4.3 C21,3.582,20.418,3,19.7,3z M8.339,18.338H5.667v-8.59h2.672V18.338z M7.004,8.574c-0.857,0-1.549-0.694-1.549-1.548 c0-0.855,0.691-1.548,1.549-1.548c0.854,0,1.547,0.694,1.547,1.548C8.551,7.881,7.858,8.574,7.004,8.574z M18.339,18.338h-2.669 v-4.177c0-0.996-0.017-2.278-1.387-2.278c-1.389,0-1.601,1.086-1.601,2.206v4.249h-2.667v-8.59h2.559v1.174h0.037 c0.356-0.675,1.227-1.387,2.526-1.387c2.703,0,3.203,1.779,3.203,4.092V18.338z"/></svg></a></li><li><a href="https://www.youtube.com/@bplugins" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.8,8.001c0,0-0.195-1.378-0.795-1.985c-0.76-0.797-1.613-0.801-2.004-0.847c-2.799-0.202-6.997-0.202-6.997-0.202 h-0.009c0,0-4.198,0-6.997,0.202C4.608,5.216,3.756,5.22,2.995,6.016C2.395,6.623,2.2,8.001,2.2,8.001S2,9.62,2,11.238v1.517 c0,1.618,0.2,3.237,0.2,3.237s0.195,1.378,0.795,1.985c0.761,0.797,1.76,0.771,2.205,0.855c1.6,0.153,6.8,0.201,6.8,0.201 s4.203-0.006,7.001-0.209c0.391-0.047,1.243-0.051,2.004-0.847c0.6-0.607,0.795-1.985,0.795-1.985s0.2-1.618,0.2-3.237v-1.517 C22,9.62,21.8,8.001,21.8,8.001z M9.935,14.594l-0.001-5.62l5.404,2.82L9.935,14.594z"/></svg></a></li></ul>
+      </div>
+      <div><h3>Quick Links</h3><ul class="bp-links"><li><a href="https://bplugins.com/about-us/">About</a></li><li><a href="https://bplugins.com/services/">Services</a></li><li><a href="https://bplugins.com/all-plugins/">All Plugins</a></li><li><a href="https://bplugins.com/pricing/">Pricing</a></li><li><a href="https://bplugins.com/docs/">Documentation</a></li><li><a href="https://bplugins.com/contact/">Contact</a></li><li><a href="https://bplugins.com/support/">Support</a></li><li><a href="https://bplugins.com/affiliate-program/">Affiliate Program</a></li><li><a href="https://bplugins.com/about-us/#aboutTeam">Our Team</a></li><li><a href="https://bplugins.com/jobs/">Career</a></li></ul></div>
+      <div><h3>Popular Plugins</h3><ul class="bp-links"><li><a href="https://bplugins.com/products/html5-audio-player/">HTML5 Audio Player</a></li><li><a href="https://bplugins.com/products/html5-video-player/">HTML5 Video Player</a></li><li><a href="https://bplugins.com/products/pdf-poster/">PDF Poster</a></li><li><a href="https://bplugins.com/products/document-embedder/">Document Embedder</a></li><li><a href="https://bplugins.com/products/3d-viewer/">3D Viewer</a></li><li><a href="https://bplugins.com/products/advanced-post-block/">Advanced Post Block</a></li><li><a href="https://bblockswp.com/">bBlocks</a></li></ul></div>
+      <div class="bp-contact">
+        <h3>Contact Info</h3>
+        <p><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg><span>B Technologies<br>Ste 1200, 1309 Coffeen Avenue, Sheridan, WY, Sheridan, US, 82801</span></p>
+        <p><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6"/></svg><a href="mailto:support@bplugins.com">support@bplugins.com</a></p>
+      </div>
+    </div>
+    <div class="bp-bottom">
+      <p>Copyright © 2026 <a href="https://bplugins.com/">bPlugins</a>. All Rights Reserved.</p>
+      <p><a href="https://bplugins.com/privacy-policy/">Privacy Policy</a><span aria-hidden="true">|</span><a href="https://bplugins.com/terms-of-service/">Terms of Service</a></p>
+    </div>
+  </div>
+</footer>
+
+<div class="hero-switch" role="group" aria-label="Compare hero styles (review only)">
+  <label for="hero-pick">Hero style</label>
+  <button type="button" id="hero-prev" aria-label="Previous hero style">‹</button>
+  <select id="hero-pick">
+    <option value="a">A · Lavender (demo style)</option>
+    <option value="b">B · bPlugins product hero</option>
+    <option value="c">C · Dark (original v3)</option>
+  </select>
+  <button type="button" id="hero-next" aria-label="Next hero style">›</button>
+  <label for="sec-pick">Sections</label>
+  <select id="sec-pick">
+    <option value="dark">Dark</option>
+    <option value="mixed">Mixed (recommended)</option>
+    <option value="light">Light</option>
+  </select>
+  <small>Review only</small>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var head = document.getElementById('bp-header'), burger = document.getElementById('bp-burger'), panel = document.getElementById('bp-panel');
+  function setMenu(open){ panel.hidden = !open; burger.setAttribute('aria-expanded', open ? 'true' : 'false'); }
+  burger.addEventListener('click', function(){ setMenu(panel.hidden); });
+  addEventListener('keydown', function(e){ if (e.key === 'Escape' && !panel.hidden){ setMenu(false); burger.focus(); } });
+  document.addEventListener('click', function(e){ if (!panel.hidden && !head.contains(e.target)) setMenu(false); });
+  matchMedia('(min-width: 1101px)').addEventListener('change', function(e){ if (e.matches) setMenu(false); });
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+  var MV = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
+  var EV = ['pointermove','pointerdown','touchstart','scroll','wheel','keydown'], done = false;
+  function go(){
+    if (done) return; done = true;
+    EV.forEach(function(e){ removeEventListener(e, go, { passive:true }); });
+    var s = document.createElement('script'); s.type = 'module'; s.src = MV; document.head.appendChild(s);
+  }
+  EV.forEach(function(e){ addEventListener(e, go, { passive:true }); });
+  document.querySelectorAll('model-viewer.hero-mv').forEach(function(mv){
+    mv.addEventListener('load', function(){
+      mv.classList.add('mv-ready');
+      var p = mv.previousElementSibling; if (p && p.classList.contains('hero-poster')) p.classList.add('gone');
+    });
+  });
+})();
+</script>
+<script src="assets/studio3d-lazy.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var DEMO = 'https://3d-viewer.bplugins.com/product/custom-sneaker/';
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var S3 = window.Studio3D;
+  var CW = [
+    { cup:'#e3dccf', band:'#f1ede6', cushion:'#ece7df' },
+    { cup:'#30343d', band:'#22252b', cushion:'#2b2e35' },
+    { cup:'#a7c4dc', band:'#dce8f2', cushion:'#e5edf4' },
+    { cup:'#e8735f', band:'#f5d1c6', cushion:'#f2e0d9' }
+  ];
+  function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
+  function qrInto(el, text){
+    if (!window.qrcode) return;
+    var q = qrcode(0, 'M'); q.addData(text); q.make();
+    el.innerHTML = q.createSvgTag({ cellSize:4, margin:0, scalable:true });
+  }
+  document.querySelectorAll('[data-qr]').forEach(function(el){ qrInto(el, el.dataset.qr); });
+
+  /* hero */
+  var hero = S3 ? S3($('hero-canvas'), { pointerTilt:true, drag:false, yaw:-.4, fill:.86 }) : null;
+  if (hero) hero.setColors(CW[3]);
+
+  /* hotspots */
+  var room = $('hot-room'), hot = S3 ? S3($('hot-canvas'), { yaw:-.9, fill:.85 }) : null, open = null;
+  if (hot) hot.setColors(CW[2]);
+  var CARDS = {
+    cushL: '<h4>Memory-foam cushions</h4><p>Soft knit over slow foam. This is an Information hotspot: a title and a short note.</p>',
+    head: '<h4>Spare headband</h4><p>A WooCommerce Product hotspot sells an accessory right from the model.</p><div class="prod"><span class="thumb"></span><div><b>Padded headband</b><span>$39.00</span></div></div><div class="row"><button class="btn btn-blue btn-sm" data-add>Add to cart</button><button class="btn btn-ghost btn-sm" data-view>View product</button></div>',
+    cupR: '<h4>Care guide</h4><p>An External Link hotspot shows a “Visit Link” button to any page you choose.</p><div class="row"><button class="btn btn-ghost btn-sm" data-visit>Visit Link</button></div>'
+  };
+  var pins = room.querySelectorAll('.pin'), pop = null;
+  function closePop(){ if (pop){ pop.remove(); pop = null; } pins.forEach(function(p){ p.setAttribute('aria-expanded', 'false'); }); open = null; if (hot) hot.setSpin(true); }
+  pins.forEach(function(p){
+    p.addEventListener('click', function(e){
+      e.stopPropagation();
+      var was = open === p.dataset.pin; closePop(); if (was) return;
+      open = p.dataset.pin; p.setAttribute('aria-expanded', 'true'); if (hot) hot.setSpin(false);
+      pop = document.createElement('div'); pop.className = 'pop'; pop.innerHTML = CARDS[open]; room.appendChild(pop);
+      pop.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        if (ev.target.closest('[data-add]')) toast('Added to cart (demo): Padded headband, $39.00');
+        if (ev.target.closest('[data-view]')) toast('On a store, this opens the product page.');
+        if (ev.target.closest('[data-visit]')) toast('On a store, this opens your care guide.');
+      });
+      placePop();
+    });
+  });
+  room.addEventListener('click', closePop);
+  addEventListener('keydown', function(e){ if (e.key === 'Escape') closePop(); });
+  var pinPos = {};
+  function placePop(){
+    if (!pop || !open || !pinPos[open]) return;
+    var p = pinPos[open], rw = room.clientWidth, rh = room.clientHeight;
+    var x = Math.min(Math.max(12, p.x + 24), rw - pop.offsetWidth - 12);
+    if (p.x + 24 + pop.offsetWidth > rw - 12) x = Math.max(12, p.x - pop.offsetWidth - 24);
+    var y = Math.min(Math.max(12, p.y - pop.offsetHeight / 2), rh - pop.offsetHeight - 12);
+    pop.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+  if (hot) hot.onFrame(function(){
+    pins.forEach(function(p){
+      var s = hot.project(p.dataset.pin); pinPos[p.dataset.pin] = s;
+      p.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px)';
+      p.classList.toggle('back', s.facing < .05 && open !== p.dataset.pin);
+    });
+    placePop();
+  }); else pins.forEach(function(p){ p.hidden = true; });
+
+  /* horizontal chapters */
+  var hs = $('chapters'), track = $('hs-track'), bar = $('hs-bar'), narrow = matchMedia('(max-width: 760px)');
+  function sizeHs(){
+    if (narrow.matches){ hs.style.height = ''; track.style.transform = ''; return; }
+    var extra = Math.max(0, track.scrollWidth - innerWidth);
+    hs.style.height = (innerHeight + extra) + 'px';
+    hsScroll();
+  }
+  function hsScroll(){
+    if (narrow.matches) return;
+    var r = hs.getBoundingClientRect(), extra = Math.max(0, track.scrollWidth - innerWidth);
+    var p = Math.max(0, Math.min(1, -r.top / Math.max(1, hs.offsetHeight - innerHeight)));
+    track.style.transform = 'translateX(' + (-p * extra) + 'px)';
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  addEventListener('scroll', function(){ requestAnimationFrame(hsScroll); }, { passive:true });
+  addEventListener('resize', sizeHs);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(sizeHs);
+  sizeHs();
+
+  /* share builder */
+  var share = { c:'GRP', d:90 };
+  function pickIn(id, key, attr){
+    $(id).querySelectorAll('button').forEach(function(b){
+      b.addEventListener('click', function(){
+        share[key] = attr === 'd' ? +b.dataset.d : b.dataset.v;
+        $(id).querySelectorAll('button').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        updateShare();
+      });
+    });
+  }
+  pickIn('share-sw', 'c', 'v'); pickIn('share-life', 'd', 'd');
+  function updateShare(){
+    var code = (share.c + (share.d || 'N')).split('').map(function(ch, i){ return 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[(ch.charCodeAt(0) * (i + 7)) % 32]; }).join('').slice(0, 6);
+    $('share-link').textContent = 'example.com/?wc3d=' + code;
+    qrInto($('share-qr'), DEMO + '#' + code);
+    if (share.d){
+      var dt = new Date(Date.now() + share.d * 864e5);
+      $('expiry').textContent = 'This link would work until ' + dt.toLocaleDateString(undefined, { day:'numeric', month:'long', year:'numeric' }) + '.';
+    } else $('expiry').textContent = 'This link would never expire.';
+  }
+  $('copy').addEventListener('click', function(){
+    var t = $('share-link').textContent;
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(function(){ toast('Copied (example link)'); }, function(){});
+  });
+  updateShare();
+
+  /* "Build one" configurator (from v4) */
+  (function(){
+  var money = function(n){ return '$' + n.toLocaleString('en-US', { minimumFractionDigits:2, maximumFractionDigits:2 }); };
+  /* ---------- configurator ---------- */
+  var OPTS = {
+    cup: [
+      { id:'sand', name:'Sand', hex:'#e3dccf', price:0 },
+      { id:'graphite', name:'Graphite', hex:'#30343d', price:0 },
+      { id:'glacier', name:'Glacier', hex:'#a7c4dc', price:15 },
+      { id:'coral', name:'Coral', hex:'#e8735f', price:15 }
+    ],
+    band: [
+      { id:'ivory', name:'Ivory', hex:'#f1ede6', price:0 },
+      { id:'charcoal', name:'Charcoal', hex:'#2b2e35', price:0 },
+      { id:'blush', name:'Blush', hex:'#f2c9bd', price:0 },
+      { id:'mist', name:'Mist', hex:'#cfdbe6', price:0 }
+    ],
+    cushion: [
+      { id:'knit', name:'Knit', hex:'#ece7df', price:0 },
+      { id:'leather', name:'Leather', hex:'#3a3532', price:20 }
+    ]
+  };
+  var state = { cup:'sand', band:'ivory', cushion:'knit', trim:true, text:'' };
+  var history = [JSON.stringify(state)], hIdx = 0;
+  var find = function(g, id){ return OPTS[g].filter(function(o){ return o.id === id; })[0]; };
+
+  ['cup','band'].forEach(function(g){
+    var row = document.querySelector('[data-group="' + g + '"]');
+    OPTS[g].forEach(function(o){
+      var b = document.createElement('button');
+      b.className = 'sw'; b.style.setProperty('--c', o.hex); b.dataset.id = o.id;
+      b.setAttribute('aria-label', o.name + (o.price ? ', plus ' + money(o.price) : ''));
+      b.title = o.name + (o.price ? ' +' + money(o.price) : '');
+      b.addEventListener('click', function(){ commit(g, o.id); });
+      row.appendChild(b);
+    });
+  });
+  var cushRow = document.querySelector('[data-group="cushion"]');
+  OPTS.cushion.forEach(function(o){
+    var b = document.createElement('button');
+    b.className = 'chip'; b.dataset.id = o.id;
+    b.innerHTML = o.name + (o.price ? ' <small>+' + money(o.price) + '</small>' : '');
+    b.addEventListener('click', function(){ commit('cushion', o.id); });
+    cushRow.appendChild(b);
+  });
+
+  var viewer = window.Studio3D ? Studio3D($('cfg-canvas'), { yaw:-.55, fill:.85, onInteract:function(){ $('hint').classList.add('gone'); } }) : null;
+  if (!viewer) $('cfg').classList.add('no-gl');
+
+  function price(){
+    var lines = [], total = 249;
+    var c = find('cup', state.cup), k = find('cushion', state.cushion);
+    if (c.price){ total += c.price; lines.push(c.name + ' cups +' + money(c.price)); }
+    if (k.price){ total += k.price; lines.push(k.name + ' cushions +' + money(k.price)); }
+    if (state.text){ total += 10; lines.push('Engraving +$10.00'); }
+    return { total:total, lines:lines };
+  }
+  function render(){
+    ['cup','band'].forEach(function(g){
+      document.querySelectorAll('[data-group="' + g + '"] .sw').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.id === state[g] ? 'true' : 'false'); });
+    });
+    cushRow.querySelectorAll('.chip').forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.id === state.cushion ? 'true' : 'false'); });
+    $('l-cup').textContent = find('cup', state.cup).name;
+    $('l-band').textContent = find('band', state.band).name;
+    $('trim').checked = state.trim;
+    if (document.activeElement !== $('engrave')) $('engrave').value = state.text;
+    $('engrave-count').textContent = state.text.length + '/3';
+    var p = price();
+    $('total').textContent = money(p.total);
+    $('lines').textContent = p.lines.length ? p.lines.join(' · ') : 'Base price';
+    $('undo').disabled = hIdx === 0; $('redo').disabled = hIdx === history.length - 1;
+    if (viewer){
+      viewer.setColors({ cup:find('cup', state.cup).hex, band:find('band', state.band).hex, cushion:find('cushion', state.cushion).hex });
+      viewer.setCushion(state.cushion); viewer.setTrim(state.trim); viewer.setText(state.text);
+    }
+    if (!$('cfg-share-pop').hidden) refreshShare();
+  }
+  function commit(key, val){
+    if (state[key] === val) return;
+    state[key] = val;
+    history = history.slice(0, hIdx + 1); history.push(JSON.stringify(state));
+    if (history.length > 51) history.shift();
+    hIdx = history.length - 1;
+    render();
+  }
+  function step(d){
+    var n = hIdx + d; if (n < 0 || n >= history.length) return;
+    hIdx = n; state = JSON.parse(history[hIdx]); render();
+  }
+  $('undo').addEventListener('click', function(){ step(-1); });
+  $('redo').addEventListener('click', function(){ step(1); });
+  addEventListener('keydown', function(e){
+    if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z') return;
+    if (document.activeElement === $('engrave') || $('cfg').hidden) return;
+    var r = $('cfg').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+    e.preventDefault(); step(e.shiftKey ? 1 : -1);
+  });
+  $('trim').addEventListener('change', function(e){ commit('trim', e.target.checked); });
+  var typing;
+  $('engrave').addEventListener('input', function(e){
+    var v = e.target.value.replace(/[^A-Za-z0-9&.]/g, '').toUpperCase().slice(0, 3);
+    e.target.value = v; $('engrave-count').textContent = v.length + '/3';
+    if (viewer) viewer.setText(v);
+    clearTimeout(typing); typing = setTimeout(function(){ commit('text', v); }, 350);
+    if (viewer && v) viewer.setYaw(-1.25);
+  });
+  $('t-explode').addEventListener('click', function(){
+    var on = this.getAttribute('aria-pressed') !== 'true';
+    this.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (viewer) viewer.setExplode(on ? 1 : 0);
+  });
+  $('t-reset').addEventListener('click', function(){ if (viewer){ viewer.setYaw(-.55); viewer.setExplode(0); } $('t-explode').setAttribute('aria-pressed', 'false'); });
+  var partTags = document.querySelectorAll('#cfg-stage .tag');
+  if (viewer) viewer.onFrame(function(){
+    var o = Math.max(0, Math.min(1, (viewer.explode - .45) / .35));
+    partTags.forEach(function(t){
+      var s = viewer.project(t.dataset.a);
+      t.style.transform = 'translate(' + s.x + 'px,' + s.y + 'px) translate(-50%,-50%)';
+      t.style.opacity = o;
+    });
+  });
+  $('add').addEventListener('click', function(){
+    var c = find('cup', state.cup);
+    toast('Added to cart (demo): ' + c.name + ' headphones, ' + money(price().total));
+  });
+
+  function code(){
+    var s = JSON.stringify(state), h = 0;
+    for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return h.toString(36).toUpperCase().slice(0, 6);
+  }
+  function refreshShare(){
+    var c = code();
+    $('cfg-share-code').textContent = 'example.com/?wc3d=' + c;
+    qrInto($('cfg-share-qr'), DEMO + '#' + c);
+  }
+  $('cfg-share').addEventListener('click', function(){ $('cfg-share-pop').hidden = false; refreshShare(); });
+  $('cfg-share-close').addEventListener('click', function(){ $('cfg-share-pop').hidden = true; });
+  $('cfg-share-copy').addEventListener('click', function(){
+    var t = $('cfg-share-code').textContent;
+    var done = function(){ toast('Link copied (example link)'); };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(done, function(){ selectText($('cfg-share-code')); });
+    else selectText($('cfg-share-code'));
+  });
+  function selectText(el){ var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  render();
+
+  /* ---------- "Build one" tabs: Sofa and Ring are real GLB files in <model-viewer> ---------- */
+  (function(){
+    var P = {
+      sofa: { name:'Velvet sofa', base:1299, src:'assets/models/sofa.glb', poster:'assets/img/cfg-sofa.webp', orbit:'-32deg 76deg auto',
+        alt:'Velvet sofa in 3D. Drag to turn it.', tab:'tab-sofa',
+        groups:[
+          { key:'fabric', label:'Fabric', variant:true, opts:[
+            { id:'Champagne', name:'Champagne', hex:'#d6c3a0', price:0 },
+            { id:'Navy', name:'Navy', hex:'#2c3a5c', price:0 },
+            { id:'Gray', name:'Gray', hex:'#9b9b94', price:0 },
+            { id:'Black', name:'Black', hex:'#26262a', price:0 },
+            { id:'Pale Pink', name:'Pale pink', hex:'#e5b5b3', price:80 } ] },
+          { key:'legs', label:'Legs', material:'GlamVelvetSofa_legs', opts:[
+            { id:'black', name:'Black', hex:'#1f1f22', price:0, color:[.02,.02,.02,1], metal:0, rough:.4 },
+            { id:'brass', name:'Brass', hex:'#c9a24b', price:60, color:[.86,.66,.32,1], metal:1, rough:.28 },
+            { id:'walnut', name:'Walnut', hex:'#5b3a24', price:40, color:[.17,.085,.04,1], metal:0, rough:.55 } ] } ] },
+      ring: { name:'Solitaire engagement ring', base:1890, src:'assets/models/ring.glb', poster:'assets/img/cfg-ring.webp', orbit:'28deg 70deg 0.062m', maxOrbit:'auto auto 0.2m',
+        alt:'Solitaire engagement ring in 3D. Drag to turn it.', tab:'tab-ring',
+        groups:[
+          { key:'metal', label:'Metal', variant:true, opts:[
+            { id:'Yellow Gold', name:'Yellow gold', hex:'#e3c066', price:0 },
+            { id:'Rose Gold', name:'Rose gold', hex:'#e6a690', price:0 },
+            { id:'White Gold', name:'White gold', hex:'#e2e2de', price:120 } ] },
+          { key:'stone', label:'Stone', material:'Diamond', opts:[
+            { id:'diamond', name:'Diamond', hex:'#eef4f8', price:0, color:[1,1,1,1] },
+            { id:'sapphire', name:'Sapphire', hex:'#2747b8', price:150, color:[.1,.22,.95,1] },
+            { id:'ruby', name:'Ruby', hex:'#b3122e', price:220, color:[.92,.06,.14,1] },
+            { id:'emerald', name:'Emerald', hex:'#1e8a4f', price:180, color:[.06,.68,.3,1] } ] } ] }
+    };
+    var mv = $('cfg2-mv'), poster = $('cfg2-poster'), cur = null, loadedSrc = null;
+    var st = {}, hist = {}, hi = {};
+    function opt(g, id){ return g.opts.filter(function(o){ return o.id === id; })[0]; }
+    function sum(p){
+      var t = P[p].base, lines = [];
+      P[p].groups.forEach(function(g){ var o = opt(g, st[p][g.key]); if (o.price){ t += o.price; lines.push(o.name + ' ' + g.label.toLowerCase() + ' +' + money(o.price)); } });
+      return { total:t, lines:lines };
+    }
+    function build(p){
+      $('c2-name').textContent = P[p].name;
+      $('c2-sub').textContent = 'Demo product · from ' + money(P[p].base);
+      var body = $('c2-body'); body.textContent = '';
+      P[p].groups.forEach(function(g){
+        var grp = document.createElement('div'); grp.className = 'grp';
+        var lab = document.createElement('div'); lab.className = 'grp-label'; lab.textContent = g.label + ' ';
+        var val = document.createElement('span'); val.dataset.l = g.key; lab.appendChild(val);
+        var row = document.createElement('div'); row.className = 'sw-row'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', g.label);
+        g.opts.forEach(function(o){
+          var b = document.createElement('button');
+          b.className = 'sw'; b.style.setProperty('--c', o.hex); b.dataset.id = o.id; b.dataset.g = g.key;
+          b.setAttribute('aria-label', o.name + (o.price ? ', plus ' + money(o.price) : ''));
+          b.title = o.name + (o.price ? ' +' + money(o.price) : '');
+          b.addEventListener('click', function(){ commit2(g.key, o.id); });
+          row.appendChild(b);
+        });
+        grp.appendChild(lab); grp.appendChild(row); body.appendChild(grp);
+      });
+    }
+    function apply3d(){
+      if (!cur || loadedSrc !== P[cur].src || !mv.model) return;
+      P[cur].groups.forEach(function(g){
+        var o = opt(g, st[cur][g.key]);
+        if (g.variant){ if (mv.variantName !== o.id) mv.variantName = o.id; return; }
+        mv.model.materials.forEach(function(m){
+          if (m.name !== g.material) return;
+          var pbr = m.pbrMetallicRoughness;
+          pbr.setBaseColorFactor(o.color);
+          if (o.metal != null) pbr.setMetallicFactor(o.metal);
+          if (o.rough != null) pbr.setRoughnessFactor(o.rough);
+        });
+      });
+    }
+    function render2(){
+      var p = cur, s = st[p];
+      document.querySelectorAll('#c2-body .sw').forEach(function(b){ b.setAttribute('aria-pressed', s[b.dataset.g] === b.dataset.id ? 'true' : 'false'); });
+      P[p].groups.forEach(function(g){
+        var o = opt(g, s[g.key]);
+        document.querySelector('#c2-body [data-l="' + g.key + '"]').textContent = o.name + (o.price ? ' +' + money(o.price) : '');
+      });
+      var t = sum(p);
+      $('c2-total').textContent = money(t.total);
+      $('c2-lines').textContent = t.lines.length ? t.lines.join(' · ') : 'Base price';
+      $('c2-undo').disabled = hi[p] === 0; $('c2-redo').disabled = hi[p] === hist[p].length - 1;
+      apply3d();
+    }
+    function commit2(k, v){
+      var p = cur; if (st[p][k] === v) return;
+      st[p][k] = v;
+      hist[p] = hist[p].slice(0, hi[p] + 1); hist[p].push(JSON.stringify(st[p]));
+      if (hist[p].length > 51) hist[p].shift();
+      hi[p] = hist[p].length - 1; render2();
+    }
+    function step2(d){
+      var p = cur, n = hi[p] + d; if (n < 0 || n >= hist[p].length) return;
+      hi[p] = n; st[p] = JSON.parse(hist[p][n]); render2();
+    }
+    function open(p){
+      cur = p;
+      if (!st[p]){ st[p] = {}; P[p].groups.forEach(function(g){ st[p][g.key] = g.opts[0].id; }); hist[p] = [JSON.stringify(st[p])]; hi[p] = 0; }
+      $('cfg2').setAttribute('aria-labelledby', P[p].tab);
+      build(p);
+      mv.setAttribute('alt', P[p].alt);
+      mv.setAttribute('camera-orbit', P[p].orbit);
+      mv.setAttribute('max-camera-orbit', P[p].maxOrbit || 'auto auto auto');
+      if (mv.getAttribute('src') !== P[p].src){
+        mv.classList.remove('mv-ready');
+        poster.src = P[p].poster; poster.classList.remove('gone');
+        mv.setAttribute('src', P[p].src);
+      }
+      render2();
+    }
+    mv.addEventListener('load', function(){ loadedSrc = mv.getAttribute('src'); mv.classList.add('mv-ready'); poster.classList.add('gone'); apply3d(); });
+    mv.addEventListener('camera-change', function(e){ if (e.detail && e.detail.source === 'user-interaction') $('hint2').classList.add('gone'); });
+    $('t2-reset').addEventListener('click', function(){ if (!cur) return; mv.cameraOrbit = P[cur].orbit; mv.cameraTarget = 'auto'; mv.fieldOfView = 'auto'; });
+    $('c2-undo').addEventListener('click', function(){ step2(-1); });
+    $('c2-redo').addEventListener('click', function(){ step2(1); });
+    addEventListener('keydown', function(e){
+      if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== 'z' || $('cfg2').hidden) return;
+      var r = $('cfg2').getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      e.preventDefault(); step2(e.shiftKey ? 1 : -1);
+    });
+    $('c2-add').addEventListener('click', function(){ toast('Added to cart (demo): ' + P[cur].name + ', ' + money(sum(cur).total)); });
+    $('c2-share').addEventListener('click', function(){
+      var s = JSON.stringify(st[cur]), h = 0;
+      for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+      var link = 'example.com/?wc3d=' + h.toString(36).toUpperCase().slice(0, 6);
+      var done = function(){ toast('Link copied (example link): ' + link); };
+      if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, done); else done();
+    });
+
+    /* tabs */
+    var tabs = [].slice.call(document.querySelectorAll('.cfg-tab'));
+    function select(t, focus){
+      tabs.forEach(function(x){ var on = x === t; x.setAttribute('aria-selected', on ? 'true' : 'false'); x.tabIndex = on ? 0 : -1; });
+      var p = t.dataset.p;
+      $('cfg').hidden = !!p; $('cfg2').hidden = !p;
+      if (p) open(p);
+      if (focus) t.focus();
+    }
+    tabs.forEach(function(t, i){
+      t.addEventListener('click', function(){ select(t); });
+      t.addEventListener('keydown', function(e){
+        var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (e.key === 'Home') d = -i; else if (e.key === 'End') d = tabs.length - 1 - i;
+        if (!d) return; e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true);
+      });
+    });
+    open('sofa');  /* default tab: the sofa (top product in the research) */
+  })();
+  })();
+})();
+</script>
+<script>
+(function(){
+  var secs = {}, keys = ['a','b','c'];
+  document.querySelectorAll('[data-hero]').forEach(function(s){ secs[s.dataset.hero] = s; });
+  var pick = document.getElementById('hero-pick');
+  var CW = [
+    { cup:'#e3dccf', band:'#f1ede6', cushion:'#ece7df' },
+    { cup:'#30343d', band:'#22252b', cushion:'#2b2e35' },
+    { cup:'#a7c4dc', band:'#dce8f2', cushion:'#e5edf4' },
+    { cup:'#e8735f', band:'#f5d1c6', cushion:'#f2e0d9' }
+  ];
+  /* B and C get their own 3D viewer; A keeps the one the page already starts */
+  [['b', { pointerTilt:true, drag:false, yaw:-.5, fill:.8 }, 2], ['c', { pointerTilt:true, drag:false, yaw:-.4, fill:.86 }, 3]].forEach(function(cfg){
+    var sec = secs[cfg[0]]; if (!sec) return;
+    var v = window.Studio3D ? Studio3D(document.getElementById('hero-canvas-' + cfg[0]), cfg[1]) : null;
+    if (v) v.setColors(CW[cfg[2]]);
+  });
+  function show(k, save){
+    if (!secs[k]) k = 'a';
+    keys.forEach(function(x){ if (secs[x]) secs[x].hidden = x !== k; });
+    pick.value = k;
+    if (save){
+      try { localStorage.setItem('v6-hero', k); } catch(e){}
+      try { history.replaceState(null, '', '#hero-' + k); } catch(e){}
+    }
+  }
+  var start = (location.hash.match(/^#hero-([abc])$/) || [])[1];
+  if (!start){ try { start = localStorage.getItem('v6-hero'); } catch(e){} }
+  show(start || 'a', false);
+  function top(){ if (scrollY > 40) scrollTo({ top:0, behavior:'smooth' }); }
+  pick.addEventListener('change', function(){ show(pick.value, true); top(); });
+  function step(d){ var i = keys.indexOf(pick.value); show(keys[(i + d + keys.length) % keys.length], true); top(); }
+  document.getElementById('hero-prev').addEventListener('click', function(){ step(-1); });
+  document.getElementById('hero-next').addEventListener('click', function(){ step(1); });
+  addEventListener('hashchange', function(){ var m = location.hash.match(/^#hero-([abc])$/); if (m) show(m[1], false); });
+  /* section themes */
+  var MAP = {
+    dark: {},
+    mixed: { compare:'alt', uses:'lt', specs:'alt', faq:'lt' },
+    light: { hotspots:'lt', chapters:'alt', share:'lt', compare:'alt', uses:'lt', specs:'alt', faq:'lt' }
+  };
+  var secPick = document.getElementById('sec-pick');
+  function theme(mode, save){
+    if (!MAP[mode]) mode = 'mixed';
+    ['hotspots','chapters','share','compare','uses','specs','faq'].forEach(function(id){
+      var el = document.getElementById(id); if (!el) return;
+      var t = MAP[mode][id];
+      el.classList.toggle('lt', !!t); el.classList.toggle('alt', t === 'alt');
+    });
+    secPick.value = mode;
+    if (save){ try { localStorage.setItem('v6-sections', mode); } catch(e){} }
+    dispatchEvent(new Event('resize'));
+  }
+  var m0; try { m0 = localStorage.getItem('v6-sections'); } catch(e){}
+  theme(m0 || 'mixed', false);
+  secPick.addEventListener('change', function(){ theme(secPick.value, true); });
+})();
+</script>
+</body>
+</html>
