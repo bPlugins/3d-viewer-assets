@@ -1047,7 +1047,7 @@ model-viewer.hero-mv.mv-ready{opacity:1}
   matchMedia('(min-width: 1101px)').addEventListener('change', function(e){ if (e.matches) setMenu(false); });
 })();
 </script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script>
 (function(){
   var MV = 'https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js';
@@ -1081,7 +1081,7 @@ model-viewer.hero-mv.mv-ready{opacity:1}
   ];
   function toast(msg){ var t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(function(){ t.classList.remove('show'); }, 2600); }
   function qrInto(el, text){
-    if (!window.qrcode) return;
+    if (!window.qrcode){ addEventListener('load', function(){ qrInto(el, text); }, { once:true }); return; }
     var q = qrcode(0, 'M'); q.addData(text); q.make();
     el.innerHTML = q.createSvgTag({ cellSize:4, margin:0, scalable:true });
   }
