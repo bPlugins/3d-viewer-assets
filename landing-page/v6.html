@@ -650,6 +650,33 @@ model-viewer.hero-mv.mv-ready{opacity:1}
 .v2 .toggle .tg-text small{font-size:13px;font-weight:500;color:#676c75}
 .v2 .field-note{margin-top:6px;font-size:13px;color:#676c75}
 .v2 #c2-body .field input{text-transform:none;letter-spacing:.03em}
+.v2 .scn-sec{padding-block:clamp(56px,8vw,104px);border-top:1px solid #eef0f3}
+.v2 .scn-head{max-width:720px}
+.v2 .scn-head h2{font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.035em;margin-top:10px}
+.v2 .scn-head p{margin-top:14px;color:var(--muted);font-size:clamp(17px,1.5vw,19px);max-width:48ch}
+.v2 .scns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(28px,4vw,40px)}
+.v2 .scn{display:flex;flex-direction:column;gap:8px;padding:20px 22px;border-radius:20px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;color:var(--ink);transition:box-shadow .2s,transform .2s;min-width:0}
+.v2 .scn:hover{box-shadow:inset 0 0 0 2px var(--blue);transform:translateY(-2px)}
+.v2 .scn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.v2 .scn .tag2{align-self:flex-start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--blue-tint);color:#0f5fd6}
+.v2 .scn b{font-size:20px;line-height:1.2;letter-spacing:-.015em}
+.v2 .scn span:not(.tag2){color:var(--muted);font-size:15px}
+.v2 .scn i{margin-top:auto;padding-top:6px;font-style:normal;color:#0f5fd6;font-weight:600;font-size:14px}
+.v2 .scn i::after{content:" \2191"}
+.v2 .own-h{margin-top:clamp(40px,5vw,56px);font-size:clamp(22px,2.2vw,28px);letter-spacing:-.02em}
+.v2 .owns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.v2 .own{padding:18px 20px;border-radius:18px;background:var(--paper,#f5f5f7);min-width:0}
+.v2 .own b{display:block;font-size:17px;line-height:1.25}
+.v2 .own p{margin:6px 0 0;color:var(--muted);font-size:14.5px}
+.v2 .own a{display:inline-block;margin-top:8px;color:#0f5fd6;font-weight:600;font-size:14px;text-decoration:none}
+.v2 .own a:hover{text-decoration:underline}
+@media (max-width:980px){.v2 .scns{grid-template-columns:repeat(2,minmax(0,1fr))}.v2 .owns{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.v2 .scns,.v2 .owns{grid-template-columns:minmax(0,1fr)}}
+.v2 .scn-flash{animation:scnflash 1.1s ease-in-out 3;border-radius:14px}
+@keyframes scnflash{0%,100%{box-shadow:0 0 0 0 rgba(20,110,245,0)}50%{box-shadow:0 0 0 4px rgba(20,110,245,.45)}}
+@media (prefers-reduced-motion: reduce){.v2 .scn{transition:none}.v2 .scn:hover{transform:none}.v2 .scn-flash{animation:none;box-shadow:0 0 0 3px rgba(20,110,245,.5)}}
+.v2 .grp[hidden]{display:none}
+.v2 .grp:has(+ .grp[hidden]:last-child){border-bottom:0}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a WooCommerce product configurator?", "acceptedAnswer": {"@type": "Answer", "text": "A plugin that lets shoppers choose options such as color, material, parts or personalization on the product page and see the result before buying. A 3D configurator renders those choices on an interactive 3D model instead of swapping photos."}}, {"@type": "Question", "name": "Do I need a separate 3D model for each color or variation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Upload one model and configure how each variation changes it. A variation can still use its own model if the shape is different."}}, {"@type": "Question", "name": "Which 3D file formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "GLB and glTF for the product model, and USDZ for AR on iPhone and iPad. Models compressed with Draco, Meshopt and KTX2 textures load, and the decoders are bundled with the plugin."}}, {"@type": "Question", "name": "Does AR work on iPhone without a USDZ file?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone and iPad need a USDZ file for each product, unless the “AR of the configured product” module is on. Android uses the GLB, and desktop visitors get a QR code to open AR on their phone."}}, {"@type": "Question", "name": "Can options change the price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With the Option pricing module on, each color, part, option or decal area can add a fixed amount or a percentage, with an optional sale price. The cart price is recalculated on the server."}}, {"@type": "Question", "name": "Will a 3D viewer slow down my product pages?", "acceptedAnswer": {"@type": "Answer", "text": "By default the viewer shows a light poster image and only loads the 3D model when the shopper clicks. The 3D engine only loads on pages that use it."}}, {"@type": "Question", "name": "Does it work with my theme and page builder?", "acceptedAnswer": {"@type": "Answer", "text": "It works on standard WooCommerce product pages, with a block for block themes and an Elementor widget. A shortcode places the viewer anywhere else."}}, {"@type": "Question", "name": "Is it a WordPress product configurator or WooCommerce only?", "acceptedAnswer": {"@type": "Answer", "text": "It is built for WooCommerce products. For 3D models on regular WordPress pages, use the <a href=\"https://bplugins.com/products/3d-viewer/\">3D Viewer plugin</a> by bPlugins."}}, {"@type": "Question", "name": "How do I buy it?", "acceptedAnswer": {"@type": "Answer", "text": "It’s included in every 3D Viewer Pro plan (single site, 3 sites or unlimited). Buy any Pro plan on the <a href=\"https://bplugins.com/products/3d-viewer/pricing/\">3D Viewer pricing page</a> and the configurator comes with it."}}, {"@type": "Question", "name": "Does it work with grouped or external products?", "acceptedAnswer": {"@type": "Answer", "text": "No. It supports simple and variable products."}}]}</script>
 </head>
@@ -849,6 +876,18 @@ model-viewer.hero-mv.mv-ready{opacity:1}
       </div>
       <p class="cfg-proof" id="cfg-proof"></p>
       <p class="cfg-credit">3D models from the Khronos glTF sample assets, CC BY 4.0: “Glam Velvet Sofa” © 2020 and “Iridescence Lamp” © 2022 Wayfair, LLC; “Materials Variants Shoe” © 2020 Shopify, Inc.. City bike: bPlugins demo model.</p>
+    </div>
+  </section>
+  <section class="scn-sec" id="scenarios" aria-labelledby="scn-title">
+    <div class="wrap">
+      <div class="scn-head">
+        <p class="eyebrow">Use cases</p>
+        <h2 id="scn-title">What do your shoppers need to do?</h2>
+        <p>Pick the situation closest to your store. The matching demo above opens, set up and ready to try.</p>
+      </div>
+      <div class="scns"><a class="scn" href="#try" data-scn="fit"><span class="tag2">Furniture and decor</span><b>Will it fit and match?</b><span>Turn the sofa, swap the fabric and legs, then place it in the room at real size with AR.</span><i>Try it on the sofa</i></a><a class="scn" href="#try" data-scn="mine"><span class="tag2">Jewellery and gifts</span><b>Make it mine</b><span>A name or date engraved inside the band, priced the moment it's typed.</span><i>Engrave the ring</i></a><a class="scn" href="#try" data-scn="parts"><span class="tag2">Bikes, gear, made-to-order</span><b>Build it from parts</b><span>Frame, saddle, tyres and rims, each switchable and priced, with one running total.</span><i>Build the bike</i></a><a class="scn" href="#try" data-scn="size"><span class="tag2">Shoes and apparel</span><b>Pick the right size</b><span>Size as its own field, so the order says exactly what to ship.</span><i>Size the sneaker</i></a><a class="scn" href="#try" data-scn="ask"><span class="tag2">High-value buys</span><b>Ask someone first</b><span>Send the exact design as a link or QR code, and it reopens with every choice.</span><i>Share the ring</i></a><a class="scn" href="#try" data-scn="valid"><span class="tag2">Lighting and technical products</span><b>Only valid combinations</b><span>Options appear or hide based on other picks, so nobody orders something you can't make.</span><i>Set up the lamp</i></a></div>
+      <h3 class="own-h">And what you need as the store owner</h3>
+      <div class="owns"><div class="own"><b>Many variations, no photos</b><p>One 3D model covers every colour and material. Auto-map links each variation to the right parts.</p><a href="#chapters">How variations map ›</a></div><div class="own"><b>I make to order</b><p>Every choice lands on the order line, with a 3D preview and an optional snapshot of the exact build.</p><a href="#chapters">What the order shows ›</a></div><div class="own"><b>I don't have a 3D model yet</b><p>Ask your manufacturer or a 3D artist for a GLB or glTF file. One file covers every variation.</p><a href="#faq">File formats and AR ›</a></div><div class="own"><b>My store must stay fast</b><p>The viewer shows a light poster and loads the 3D only when a shopper clicks, and only on pages that use it.</p><a href="#faq">Speed questions ›</a></div></div>
     </div>
   </section>
   </div>
@@ -1423,9 +1462,6 @@ model-viewer.hero-mv.mv-ready{opacity:1}
             { id:'beach', name:'Beach', hex:'#e9c79a', price:0 },
             { id:'street', name:'Street', hex:'#c7433a', price:15 } ] },
           { key:'size', label:'Size (US)', type:'select', def:'9', opts:['6','7','8','9','10','11','12','13'].map(function(v){ return { id:v, name:v, price:0 }; }) },
-          { key:'width', label:'Width', type:'seg', opts:[
-            { id:'regular', name:'Regular', price:0 },
-            { id:'wide', name:'Wide', price:10 } ] },
           { key:'name', label:'Name on the heel', type:'text', max:8, price:12, ph:'Up to 8 letters' } ] },
       bike: { name:'City e-bike', base:1190, src:'assets/models/bike-parts.glb', poster:'assets/img/cfg-bike.webp', orbit:'-22deg 82deg auto',
         alt:'City e-bike in 3D. Drag to turn it.', tab:'tab-bike',
@@ -1466,23 +1502,25 @@ model-viewer.hero-mv.mv-ready{opacity:1}
             { id:'taupe', name:'Taupe', hex:'#5e5550', price:0, color:[1,1,1,1] },
             { id:'charcoal', name:'Charcoal', hex:'#2c2c30', price:15, color:[.4,.4,.43,1] },
             { id:'bronze', name:'Bronze', hex:'#6e4a2c', price:30, color:[1,.72,.45,1] } ] },
-          { key:'bulb', label:'Bulb', type:'seg', opts:[
+          { key:'bulb', label:'Bulb', type:'seg', note:'Smart colour bulbs dim from their app, so the dimmer option hides when you pick one.', opts:[
             { id:'warm', name:'Warm 2700 K', price:0 },
             { id:'neutral', name:'Neutral 4000 K', price:0 },
             { id:'smart', name:'Smart colour', price:29 } ] },
           { key:'cord', label:'Cord length', type:'select', opts:[
             { id:'1.5', name:'1.5 m', price:0 },
             { id:'3', name:'3 m', price:12 } ] },
-          { key:'dimmer', label:'Dimmer switch', type:'toggle', note:'Inline, on the cord', price:19 } ] }
+          { key:'dimmer', label:'Dimmer switch', type:'toggle', note:'Inline, on the cord', price:19, when:{ key:'bulb', not:'smart' } } ] }
     };
     var mv = $('cfg2-mv'), poster = $('cfg2-poster'), cur = null, loadedSrc = null;
     var st = {}, hist = {}, hi = {};
     function opt(g, id){ return g.opts.filter(function(o){ return o.id === id; })[0]; }
     function kind(g){ return g.type || 'swatch'; }
+    function shown(p, g){ return !g.when || st[p][g.when.key] !== g.when.not; }
     function initial(g){ var k = kind(g); return k === 'toggle' ? false : k === 'text' ? '' : (g.def || g.opts[0].id); }
     function sum(p){
       var t = P[p].base, lines = [];
       P[p].groups.forEach(function(g){
+        if (!shown(p, g)) return;
         var v = st[p][g.key], k = kind(g);
         if (k === 'toggle'){ if (v){ t += g.price; lines.push(g.label + ' +' + money(g.price)); } return; }
         if (k === 'text'){ if (v){ t += g.price; lines.push(g.label.split(' ')[0] + ' “' + v + '” +' + money(g.price)); } return; }
@@ -1496,7 +1534,7 @@ model-viewer.hero-mv.mv-ready{opacity:1}
       $('c2-sub').textContent = 'Demo product · from ' + money(P[p].base);
       var body = $('c2-body'); body.textContent = '';
       P[p].groups.forEach(function(g){
-        var k = kind(g), grp = el('div', 'grp'), id = 'c2-' + p + '-' + g.key;
+        var k = kind(g), grp = el('div', 'grp'), id = 'c2-' + p + '-' + g.key; grp.dataset.k = g.key;
         if (k === 'toggle'){
           var lab = el('label', 'toggle'); var tx = el('span', 'tg-text'); var gl = el('span', 'grp-label', g.label + ' '); gl.style.margin = '0';
           var pr = el('span', null, '+' + money(g.price)); gl.appendChild(pr); tx.appendChild(gl); if (g.note) tx.appendChild(el('small', null, g.note));
@@ -1528,6 +1566,7 @@ model-viewer.hero-mv.mv-ready{opacity:1}
             row.appendChild(b);
           });
           grp.appendChild(row);
+          if (g.note) grp.appendChild(el('p', 'field-note', g.note));
         }
         body.appendChild(grp);
       });
@@ -1556,6 +1595,7 @@ model-viewer.hero-mv.mv-ready{opacity:1}
         else if (e.tagName === 'SELECT' ? e.value !== v : e.value.trim() !== v) e.value = v;
       });
       P[p].groups.forEach(function(g){
+        var gr = document.querySelector('#c2-body [data-k="' + g.key + '"]'); if (gr) gr.hidden = !shown(p, g);
         var k = kind(g), v = s[g.key];
         var l = document.querySelector('#c2-body [data-l="' + g.key + '"]');
         if (k === 'text'){ var c = document.querySelector('#c2-body [data-c="' + g.key + '"]'); if (c) c.textContent = v.length + '/' + g.max; if (l) l.textContent = v ? '+' + money(g.price) : 'Optional'; return; }
@@ -1650,6 +1690,26 @@ model-viewer.hero-mv.mv-ready{opacity:1}
         var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (e.key === 'Home') d = -i; else if (e.key === 'End') d = tabs.length - 1 - i;
         if (!d) return; e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true);
+      });
+    });
+    /* use-case cards: open the matching demo, set up */
+    function flash(els){ els.forEach(function(e){ if (!e) return; e.classList.remove('scn-flash'); void e.offsetWidth; e.classList.add('scn-flash'); setTimeout(function(){ e.classList.remove('scn-flash'); }, 3400); }); }
+    function grpEl(k){ return document.querySelector('#c2-body [data-k="' + k + '"]'); }
+    var SCN = {
+      fit:   { p:'sofa',    run:function(){ flash([grpEl('fabric'), grpEl('legs'), document.querySelector('#cfg2-mv .ar-btn')]); toast('On a phone, tap View in AR to place the sofa in your room.'); } },
+      mine:  { p:'ring',    run:function(){ var i = $('c2-ring-engrave'); flash([grpEl('engrave')]); if (i) i.focus({ preventScroll:true }); } },
+      parts: { p:'bike',    run:function(){ flash([grpEl('saddle'), grpEl('tyres'), grpEl('rims')]); } },
+      size:  { p:'sneaker', run:function(){ flash([grpEl('size')]); var i = $('c2-sneaker-size'); if (i) i.focus({ preventScroll:true }); } },
+      ask:   { p:'ring',    run:function(){ flash([$('c2-share')]); } },
+      valid: { p:'lamp',    run:function(){ commit2('bulb', 'smart'); flash([grpEl('bulb')]); toast('Smart colour bulb picked: the dimmer option is now hidden.'); } }
+    };
+    document.querySelectorAll('[data-scn]').forEach(function(a){
+      a.addEventListener('click', function(e){
+        var c = SCN[a.dataset.scn]; if (!c) return; e.preventDefault();
+        select($('tab-' + c.p));
+        var top = $('cfg2').getBoundingClientRect().top + scrollY - 90;
+        scrollTo({ top: top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        setTimeout(c.run, 450);
       });
     });
     open('sofa'); proof('sofa');  /* default tab: the sofa (top product in the research) */
