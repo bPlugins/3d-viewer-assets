@@ -624,6 +624,32 @@ model-viewer.hero-mv.mv-ready{opacity:1}
 .v2 .cfg-credit{margin-top:14px;text-align:center;font-size:12.5px;color:#676c75}
 @media (prefers-reduced-motion: reduce){.v2 #cfg2-mv,.v2 .cfg2-poster{transition:none}}
 @media (max-width:420px){.v2 .cfg-tabs{gap:6px}.v2 .cfg-tab{padding:9px 12px;font-size:14px}}
+@media (max-width:760px){.v2 .cfg-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-left:calc(-1 * var(--gl));margin-right:calc(-1 * var(--gr));padding:3px var(--gr) 3px var(--gl);scroll-padding-inline:var(--gl)}.v2 .cfg-tabs::-webkit-scrollbar{display:none}.v2 .cfg-tab{flex:none}}
+.v2 .cfg-proof{margin:18px auto 0;max-width:62ch;text-align:center;font-size:15px;color:var(--muted)}
+.v2 .cfg-proof b{color:var(--ink)}
+.v2 .cfg-proof a{color:#0f5fd6;white-space:nowrap}
+.proofs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:clamp(32px,4vw,48px)}
+.proof{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--panel)) 0%,var(--panel) 60%);border:1px solid var(--line);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s;min-width:0}
+.proof:hover{border-color:var(--c);transform:translateY(-2px)}
+.proof:focus-visible{outline:3px solid #0f5fd6;outline-offset:2px}
+.proof .ind{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--text)}
+.proof b{font-size:clamp(40px,4.4vw,56px);line-height:1;letter-spacing:-.04em;margin-top:10px}
+.proof span:not(.ind){color:var(--muted);font-size:15px}
+.proof i{margin-top:auto;padding-top:10px;font-style:normal;color:var(--link);font-weight:600;font-size:14px}
+.lt .proof i{color:#0f5fd6}
+.lt .proof{box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.proof i::after{content:" \2197"}
+@media (max-width:1000px){.proofs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.proofs{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion: reduce){.proof{transition:none}.proof:hover{transform:none}}
+.v2 .sel{margin-top:10px;position:relative}
+.v2 .sel select{width:100%;appearance:none;-webkit-appearance:none;border:0;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line);background:var(--white);padding:11px 40px 11px 12px;font:600 16px var(--body,inherit);color:var(--ink);cursor:pointer}
+.v2 .sel select:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--blue)}
+.v2 .sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid #676c75;border-bottom:2px solid #676c75;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.v2 .toggle .tg-text{display:flex;flex-direction:column;gap:2px}
+.v2 .toggle .tg-text small{font-size:13px;font-weight:500;color:#676c75}
+.v2 .field-note{margin-top:6px;font-size:13px;color:#676c75}
+.v2 #c2-body .field input{text-transform:none;letter-spacing:.03em}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a WooCommerce product configurator?", "acceptedAnswer": {"@type": "Answer", "text": "A plugin that lets shoppers choose options such as color, material, parts or personalization on the product page and see the result before buying. A 3D configurator renders those choices on an interactive 3D model instead of swapping photos."}}, {"@type": "Question", "name": "Do I need a separate 3D model for each color or variation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Upload one model and configure how each variation changes it. A variation can still use its own model if the shape is different."}}, {"@type": "Question", "name": "Which 3D file formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "GLB and glTF for the product model, and USDZ for AR on iPhone and iPad. Models compressed with Draco, Meshopt and KTX2 textures load, and the decoders are bundled with the plugin."}}, {"@type": "Question", "name": "Does AR work on iPhone without a USDZ file?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone and iPad need a USDZ file for each product, unless the “AR of the configured product” module is on. Android uses the GLB, and desktop visitors get a QR code to open AR on their phone."}}, {"@type": "Question", "name": "Can options change the price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With the Option pricing module on, each color, part, option or decal area can add a fixed amount or a percentage, with an optional sale price. The cart price is recalculated on the server."}}, {"@type": "Question", "name": "Will a 3D viewer slow down my product pages?", "acceptedAnswer": {"@type": "Answer", "text": "By default the viewer shows a light poster image and only loads the 3D model when the shopper clicks. The 3D engine only loads on pages that use it."}}, {"@type": "Question", "name": "Does it work with my theme and page builder?", "acceptedAnswer": {"@type": "Answer", "text": "It works on standard WooCommerce product pages, with a block for block themes and an Elementor widget. A shortcode places the viewer anywhere else."}}, {"@type": "Question", "name": "Is it a WordPress product configurator or WooCommerce only?", "acceptedAnswer": {"@type": "Answer", "text": "It is built for WooCommerce products. For 3D models on regular WordPress pages, use the <a href=\"https://bplugins.com/products/3d-viewer/\">3D Viewer plugin</a> by bPlugins."}}, {"@type": "Question", "name": "How do I buy it?", "acceptedAnswer": {"@type": "Answer", "text": "It’s included in every 3D Viewer Pro plan (single site, 3 sites or unlimited). Buy any Pro plan on the <a href=\"https://bplugins.com/products/3d-viewer/pricing/\">3D Viewer pricing page</a> and the configurator comes with it."}}, {"@type": "Question", "name": "Does it work with grouped or external products?", "acceptedAnswer": {"@type": "Answer", "text": "No. It supports simple and variable products."}}]}</script>
 </head>
@@ -730,6 +756,9 @@ model-viewer.hero-mv.mv-ready{opacity:1}
       <div class="cfg-tabs load-in" style="--d:.25s" role="tablist" aria-label="Choose a product">
         <button class="cfg-tab" role="tab" id="tab-sofa" aria-selected="true" aria-controls="cfg2" data-p="sofa">Velvet sofa</button>
         <button class="cfg-tab" role="tab" id="tab-ring" aria-selected="false" aria-controls="cfg2" tabindex="-1" data-p="ring">Engagement ring</button>
+        <button class="cfg-tab" role="tab" id="tab-sneaker" aria-selected="false" aria-controls="cfg2" tabindex="-1" data-p="sneaker">Sneakers</button>
+        <button class="cfg-tab" role="tab" id="tab-bike" aria-selected="false" aria-controls="cfg2" tabindex="-1" data-p="bike">City bike</button>
+        <button class="cfg-tab" role="tab" id="tab-lamp" aria-selected="false" aria-controls="cfg2" tabindex="-1" data-p="lamp">Table lamp</button>
         <button class="cfg-tab" role="tab" id="tab-hp" aria-selected="false" aria-controls="cfg" tabindex="-1">Headphones</button>
       </div>
 
@@ -818,7 +847,8 @@ model-viewer.hero-mv.mv-ready{opacity:1}
           </div>
         </div>
       </div>
-      <p class="cfg-credit">3D models: “Glam Velvet Sofa” © 2020 Wayfair, LLC and “Materials Variants Shoe” © 2020 Shopify, Inc., from the Khronos glTF sample assets, CC BY 4.0.</p>
+      <p class="cfg-proof" id="cfg-proof"></p>
+      <p class="cfg-credit">3D models from the Khronos glTF sample assets, CC BY 4.0: “Glam Velvet Sofa” © 2020 and “Iridescence Lamp” © 2022 Wayfair, LLC; “Materials Variants Shoe” © 2020 Shopify, Inc.. City bike: bPlugins demo model.</p>
     </div>
   </section>
   </div>
@@ -921,6 +951,18 @@ model-viewer.hero-mv.mv-ready{opacity:1}
         </table>
       </div>
       <p class="after">Comparing with hosted 3D configurator platforms? See <a href="https://bplugins.com/3d-product-configurator/">3D product configurator software</a>.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="results" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head rise">
+        <p class="eyebrow">What stores report</p>
+        <h2>Shoppers who build it in 3D buy more.</h2>
+        <p>Results that brands selling sofas, desks, bags and sneakers have published after adding 3D.</p>
+      </div>
+      <div class="proofs rise"><a class="proof" href="https://www.casestudies.com/company/vertebrae/case-study/augmented-reality-inspires-purchasing-confidence-in-dfs-shoppers" target="_blank" rel="noopener" style="--c:#8e7cc3"><span class="ind">Sofas</span><b>+112%</b><span>conversion at DFS after it added 3D and AR to 7,225 sofas.</span><i>Vertebrae case study</i></a><a class="proof" href="https://arlity.com/en/case-study-3d-ergonomic-desk-configurator-for-ergonome/" target="_blank" rel="noopener" style="--c:#c49a6c"><span class="ind">Desks</span><b>40%</b><span>of Ergonome's ergonomic desk sales are made in its 3D desk configurator.</span><i>Arlity case study</i></a><a class="proof" href="https://www.shopify.com/case-studies/rebecca-minkoff" target="_blank" rel="noopener" style="--c:#e8735f"><span class="ind">Handbags</span><b>+44%</b><span>add-to-carts at Rebecca Minkoff from shoppers who turned the bag in 3D.</span><i>Shopify case study</i></a><a class="proof" href="https://www.cgtrader.com/blog/rollie-nation" target="_blank" rel="noopener" style="--c:#4d94ff"><span class="ind">Sneakers</span><b>+39%</b><span>conversion at Rollie Nation after it added 3D and AR to its shoes.</span><i>CGTrader case study</i></a></div>
+      <p class="after">Each result was published by the brand or its 3D vendor and measured their own way. These brands are not bPlugins customers.</p>
     </div>
   </section>
 
@@ -1345,51 +1387,155 @@ model-viewer.hero-mv.mv-ready{opacity:1}
           { key:'legs', label:'Legs', material:'GlamVelvetSofa_legs', opts:[
             { id:'black', name:'Black', hex:'#1f1f22', price:0, color:[.02,.02,.02,1], metal:0, rough:.4 },
             { id:'brass', name:'Brass', hex:'#c9a24b', price:60, color:[.86,.66,.32,1], metal:1, rough:.28 },
-            { id:'walnut', name:'Walnut', hex:'#5b3a24', price:40, color:[.17,.085,.04,1], metal:0, rough:.55 } ] } ] },
-      ring: { name:'Solitaire engagement ring', base:1890, src:'assets/models/ring.glb', poster:'assets/img/cfg-ring.webp', orbit:'28deg 70deg 0.062m', maxOrbit:'auto auto 0.2m',
+            { id:'walnut', name:'Walnut', hex:'#5b3a24', price:40, color:[.17,.085,.04,1], metal:0, rough:.55 } ] },
+          { key:'feet', label:'Feet caps', material:'GlamVelvetSofa_feet', opts:[
+            { id:'copper', name:'Copper', hex:'#c98a64', price:0, color:[1,.8,.7,1], metal:1, rough:.3 },
+            { id:'brass', name:'Brass', hex:'#c9a24b', price:15, color:[.86,.66,.32,1], metal:1, rough:.28 },
+            { id:'chrome', name:'Chrome', hex:'#d9dde2', price:15, color:[.92,.93,.95,1], metal:1, rough:.12 },
+            { id:'black', name:'Black', hex:'#1f1f22', price:0, color:[.03,.03,.03,1], metal:.6, rough:.4 } ] },
+          { key:'fill', label:'Seat cushions', type:'seg', opts:[
+            { id:'foam', name:'Foam', price:0 },
+            { id:'feather', name:'Feather blend', price:120 } ] },
+          { key:'protect', label:'Fabric protection', type:'toggle', note:'Stain and spill guard, 5 years', price:49 } ] },
+      ring: { name:'Solitaire engagement ring', base:1890, src:'assets/models/ring-parts.glb', poster:'assets/img/cfg-ring.webp', orbit:'28deg 70deg 0.062m', maxOrbit:'auto auto 0.2m',
         alt:'Solitaire engagement ring in 3D. Drag to turn it.', tab:'tab-ring',
         groups:[
-          { key:'metal', label:'Metal', variant:true, opts:[
+          { key:'metal', label:'Band metal', variant:true, opts:[
             { id:'Yellow Gold', name:'Yellow gold', hex:'#e3c066', price:0 },
             { id:'Rose Gold', name:'Rose gold', hex:'#e6a690', price:0 },
             { id:'White Gold', name:'White gold', hex:'#e2e2de', price:120 } ] },
+          { key:'prongs', label:'Prong metal', material:'Prongs', opts:[
+            { id:'yellow', name:'Yellow gold', hex:'#e3c066', price:0, color:[1,.77,.34,1], metal:1, rough:.15 },
+            { id:'rose', name:'Rose gold', hex:'#e6a690', price:0, color:[.96,.62,.52,1], metal:1, rough:.15 },
+            { id:'platinum', name:'Platinum', hex:'#e2e2de', price:90, color:[.9,.9,.88,1], metal:1, rough:.12 } ] },
           { key:'stone', label:'Stone', material:'Diamond', opts:[
             { id:'diamond', name:'Diamond', hex:'#eef4f8', price:0, color:[1,1,1,1] },
             { id:'sapphire', name:'Sapphire', hex:'#2747b8', price:150, color:[.1,.22,.95,1] },
             { id:'ruby', name:'Ruby', hex:'#b3122e', price:220, color:[.92,.06,.14,1] },
-            { id:'emerald', name:'Emerald', hex:'#1e8a4f', price:180, color:[.06,.68,.3,1] } ] } ] }
+            { id:'emerald', name:'Emerald', hex:'#1e8a4f', price:180, color:[.06,.68,.3,1] } ] },
+          { key:'size', label:'Ring size (US)', type:'select', def:'6', opts:['4','4.5','5','5.5','6','6.5','7','7.5','8','8.5','9'].map(function(v){ return { id:v, name:v, price:0 }; }) },
+          { key:'engrave', label:'Engraving inside the band', type:'text', max:15, price:40, ph:'e.g. Always, 12.06.27' } ] },
+      sneaker: { name:'Custom sneaker', base:129, src:'assets/models/sneaker.glb', poster:'assets/img/cfg-sneaker.webp', orbit:'-35deg 72deg 105%',
+        alt:'Sneaker in 3D. Drag to turn it.', tab:'tab-sneaker',
+        groups:[
+          { key:'look', label:'Colourway', variant:true, opts:[
+            { id:'midnight', name:'Midnight', hex:'#27325a', price:0 },
+            { id:'beach', name:'Beach', hex:'#e9c79a', price:0 },
+            { id:'street', name:'Street', hex:'#c7433a', price:15 } ] },
+          { key:'size', label:'Size (US)', type:'select', def:'9', opts:['6','7','8','9','10','11','12','13'].map(function(v){ return { id:v, name:v, price:0 }; }) },
+          { key:'width', label:'Width', type:'seg', opts:[
+            { id:'regular', name:'Regular', price:0 },
+            { id:'wide', name:'Wide', price:10 } ] },
+          { key:'name', label:'Name on the heel', type:'text', max:8, price:12, ph:'Up to 8 letters' } ] },
+      bike: { name:'City e-bike', base:1190, src:'assets/models/bike-parts.glb', poster:'assets/img/cfg-bike.webp', orbit:'-22deg 82deg auto',
+        alt:'City e-bike in 3D. Drag to turn it.', tab:'tab-bike',
+        groups:[
+          { key:'frame', label:'Frame colour', variant:true, opts:[
+            { id:'Lane green', name:'Lane green', hex:'#1f6b4f', price:0 },
+            { id:'Graphite', name:'Graphite', hex:'#3a3e44', price:0 },
+            { id:'Harbour blue', name:'Harbour blue', hex:'#25467a', price:0 },
+            { id:'Chalk', name:'Chalk', hex:'#e4e0d6', price:40 } ] },
+          { key:'saddle', label:'Saddle and grips', material:'Saddle and grips', opts:[
+            { id:'cognac', name:'Cognac', hex:'#7a3f1c', price:0, color:[.15,.07,.03,1] },
+            { id:'black', name:'Black', hex:'#1d1d20', price:0, color:[.015,.015,.018,1] },
+            { id:'tan', name:'Tan', hex:'#c08a55', price:15, color:[.5,.26,.1,1] } ] },
+          { key:'tyres', label:'Tyres', material:'Tyre', opts:[
+            { id:'black', name:'Black', hex:'#18181a', price:0, color:[.01,.01,.01,1] },
+            { id:'gum', name:'Gum', hex:'#8a5a33', price:25, color:[.26,.12,.05,1] } ] },
+          { key:'rims', label:'Rims', material:'Rim', opts:[
+            { id:'black', name:'Black', hex:'#26292c', price:0, color:[.02,.03,.03,1], metal:.8, rough:.35 },
+            { id:'silver', name:'Silver', hex:'#c9ced4', price:30, color:[.7,.72,.75,1], metal:1, rough:.25 },
+            { id:'gold', name:'Gold', hex:'#c9a24b', price:60, color:[.86,.66,.32,1], metal:1, rough:.25 } ] },
+          { key:'fsize', label:'Frame size', type:'seg', opts:[
+            { id:'s', name:'S · 155–170 cm', price:0 },
+            { id:'m', name:'M · 170–185 cm', price:0 },
+            { id:'l', name:'L · 185–200 cm', price:0 } ], def:'m' },
+          { key:'battery', label:'Battery', type:'seg', opts:[
+            { id:'400', name:'400 Wh · 70 km', price:0 },
+            { id:'625', name:'625 Wh · 110 km', price:250 } ] },
+          { key:'lock', label:'Frame lock', type:'toggle', note:'Keyed to the battery lock', price:59 } ] },
+      lamp: { name:'Iris table lamp', base:189, src:'assets/models/lamp.glb', poster:'assets/img/cfg-lamp.webp', orbit:'20deg 78deg 1.45m', maxOrbit:'auto auto 3.5m',
+        alt:'Table lamp in 3D. Drag to turn it.', tab:'tab-lamp',
+        groups:[
+          { key:'glass', label:'Glass', material:'IridescenceLampTransmissionIridescence', opts:[
+            { id:'clear', name:'Clear', hex:'#eef3f6', price:0, color:[1,1,1,1] },
+            { id:'amber', name:'Amber', hex:'#e0a040', price:25, color:[1,.62,.2,1] },
+            { id:'smoke', name:'Smoke', hex:'#6d6f75', price:25, color:[.35,.36,.4,1] },
+            { id:'rose', name:'Rose', hex:'#e7a2b0', price:25, color:[1,.6,.68,1] } ] },
+          { key:'finish', label:'Shade and base', material:'IridescenceLamp', opts:[
+            { id:'taupe', name:'Taupe', hex:'#5e5550', price:0, color:[1,1,1,1] },
+            { id:'charcoal', name:'Charcoal', hex:'#2c2c30', price:15, color:[.4,.4,.43,1] },
+            { id:'bronze', name:'Bronze', hex:'#6e4a2c', price:30, color:[1,.72,.45,1] } ] },
+          { key:'bulb', label:'Bulb', type:'seg', opts:[
+            { id:'warm', name:'Warm 2700 K', price:0 },
+            { id:'neutral', name:'Neutral 4000 K', price:0 },
+            { id:'smart', name:'Smart colour', price:29 } ] },
+          { key:'cord', label:'Cord length', type:'select', opts:[
+            { id:'1.5', name:'1.5 m', price:0 },
+            { id:'3', name:'3 m', price:12 } ] },
+          { key:'dimmer', label:'Dimmer switch', type:'toggle', note:'Inline, on the cord', price:19 } ] }
     };
     var mv = $('cfg2-mv'), poster = $('cfg2-poster'), cur = null, loadedSrc = null;
     var st = {}, hist = {}, hi = {};
     function opt(g, id){ return g.opts.filter(function(o){ return o.id === id; })[0]; }
+    function kind(g){ return g.type || 'swatch'; }
+    function initial(g){ var k = kind(g); return k === 'toggle' ? false : k === 'text' ? '' : (g.def || g.opts[0].id); }
     function sum(p){
       var t = P[p].base, lines = [];
-      P[p].groups.forEach(function(g){ var o = opt(g, st[p][g.key]); if (o.price){ t += o.price; lines.push(o.name + ' ' + g.label.toLowerCase() + ' +' + money(o.price)); } });
+      P[p].groups.forEach(function(g){
+        var v = st[p][g.key], k = kind(g);
+        if (k === 'toggle'){ if (v){ t += g.price; lines.push(g.label + ' +' + money(g.price)); } return; }
+        if (k === 'text'){ if (v){ t += g.price; lines.push(g.label.split(' ')[0] + ' “' + v + '” +' + money(g.price)); } return; }
+        var o = opt(g, v); if (o && o.price){ t += o.price; lines.push(o.name + ' ' + g.label.toLowerCase() + ' +' + money(o.price)); }
+      });
       return { total:t, lines:lines };
     }
+    function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
     function build(p){
       $('c2-name').textContent = P[p].name;
       $('c2-sub').textContent = 'Demo product · from ' + money(P[p].base);
       var body = $('c2-body'); body.textContent = '';
       P[p].groups.forEach(function(g){
-        var grp = document.createElement('div'); grp.className = 'grp';
-        var lab = document.createElement('div'); lab.className = 'grp-label'; lab.textContent = g.label + ' ';
-        var val = document.createElement('span'); val.dataset.l = g.key; lab.appendChild(val);
-        var row = document.createElement('div'); row.className = 'sw-row'; row.setAttribute('role', 'group'); row.setAttribute('aria-label', g.label);
-        g.opts.forEach(function(o){
-          var b = document.createElement('button');
-          b.className = 'sw'; b.style.setProperty('--c', o.hex); b.dataset.id = o.id; b.dataset.g = g.key;
-          b.setAttribute('aria-label', o.name + (o.price ? ', plus ' + money(o.price) : ''));
-          b.title = o.name + (o.price ? ' +' + money(o.price) : '');
-          b.addEventListener('click', function(){ commit2(g.key, o.id); });
-          row.appendChild(b);
-        });
-        grp.appendChild(lab); grp.appendChild(row); body.appendChild(grp);
+        var k = kind(g), grp = el('div', 'grp'), id = 'c2-' + p + '-' + g.key;
+        if (k === 'toggle'){
+          var lab = el('label', 'toggle'); var tx = el('span', 'tg-text'); var gl = el('span', 'grp-label', g.label + ' '); gl.style.margin = '0';
+          var pr = el('span', null, '+' + money(g.price)); gl.appendChild(pr); tx.appendChild(gl); if (g.note) tx.appendChild(el('small', null, g.note));
+          var inp = el('input'); inp.type = 'checkbox'; inp.id = id; inp.dataset.g = g.key;
+          inp.addEventListener('change', function(){ commit2(g.key, inp.checked); });
+          lab.appendChild(tx); lab.appendChild(inp); lab.appendChild(el('span', 'switch')); grp.appendChild(lab); body.appendChild(grp); return;
+        }
+        var head = el('div', 'grp-label', g.label + ' '); var val = el('span'); val.dataset.l = g.key; head.appendChild(val); grp.appendChild(head);
+        if (k === 'text'){
+          var f = el('label', 'field'); var ti = el('input'); ti.id = id; ti.maxLength = g.max; ti.placeholder = g.ph || ''; ti.autocomplete = 'off'; ti.dataset.g = g.key;
+          ti.setAttribute('aria-label', g.label + ', up to ' + g.max + ' characters, plus ' + money(g.price));
+          var cnt = el('span', null, '0/' + g.max); cnt.dataset.c = g.key;
+          ti.addEventListener('input', function(){ commit2(g.key, ti.value.trim(), true); });
+          f.appendChild(ti); f.appendChild(cnt); grp.appendChild(f);
+          grp.appendChild(el('p', 'field-note', '+' + money(g.price) + ' when filled in. On a real store the text can also print on the model.'));
+        } else if (k === 'select'){
+          var w = el('div', 'sel'); var se = el('select'); se.id = id; se.dataset.g = g.key; se.setAttribute('aria-label', g.label);
+          g.opts.forEach(function(o){ var op = el('option', null, o.name + (o.price ? ' (+' + money(o.price) + ')' : '')); op.value = o.id; se.appendChild(op); });
+          se.addEventListener('change', function(){ commit2(g.key, se.value); });
+          w.appendChild(se); grp.appendChild(w);
+        } else {
+          var row = el('div', k === 'seg' ? 'seg' : 'sw-row'); row.setAttribute('role', 'group'); row.setAttribute('aria-label', g.label);
+          g.opts.forEach(function(o){
+            var b = el('button', k === 'seg' ? 'chip' : 'sw'); b.type = 'button'; b.dataset.id = o.id; b.dataset.g = g.key;
+            if (k === 'seg'){ b.appendChild(document.createTextNode(o.name)); if (o.price) b.appendChild(el('small', null, '+' + money(o.price))); }
+            else { b.style.setProperty('--c', o.hex); b.title = o.name + (o.price ? ' +' + money(o.price) : ''); }
+            b.setAttribute('aria-label', o.name + (o.price ? ', plus ' + money(o.price) : ''));
+            b.addEventListener('click', function(){ commit2(g.key, o.id); });
+            row.appendChild(b);
+          });
+          grp.appendChild(row);
+        }
+        body.appendChild(grp);
       });
     }
     function apply3d(){
       if (!cur || loadedSrc !== P[cur].src || !mv.model) return;
       P[cur].groups.forEach(function(g){
+        if (kind(g) !== 'swatch') return;
         var o = opt(g, st[cur][g.key]);
         if (g.variant){ if (mv.variantName !== o.id) mv.variantName = o.id; return; }
         mv.model.materials.forEach(function(m){
@@ -1403,10 +1549,18 @@ model-viewer.hero-mv.mv-ready{opacity:1}
     }
     function render2(){
       var p = cur, s = st[p];
-      document.querySelectorAll('#c2-body .sw').forEach(function(b){ b.setAttribute('aria-pressed', s[b.dataset.g] === b.dataset.id ? 'true' : 'false'); });
+      document.querySelectorAll('#c2-body [data-g]').forEach(function(e){
+        var v = s[e.dataset.g];
+        if (e.dataset.id != null) e.setAttribute('aria-pressed', v === e.dataset.id ? 'true' : 'false');
+        else if (e.type === 'checkbox') e.checked = !!v;
+        else if (e.tagName === 'SELECT' ? e.value !== v : e.value.trim() !== v) e.value = v;
+      });
       P[p].groups.forEach(function(g){
-        var o = opt(g, s[g.key]);
-        document.querySelector('#c2-body [data-l="' + g.key + '"]').textContent = o.name + (o.price ? ' +' + money(o.price) : '');
+        var k = kind(g), v = s[g.key];
+        var l = document.querySelector('#c2-body [data-l="' + g.key + '"]');
+        if (k === 'text'){ var c = document.querySelector('#c2-body [data-c="' + g.key + '"]'); if (c) c.textContent = v.length + '/' + g.max; if (l) l.textContent = v ? '+' + money(g.price) : 'Optional'; return; }
+        if (!l) return;
+        var o = opt(g, v); l.textContent = o.name + (o.price ? ' +' + money(o.price) : '');
       });
       var t = sum(p);
       $('c2-total').textContent = money(t.total);
@@ -1414,20 +1568,24 @@ model-viewer.hero-mv.mv-ready{opacity:1}
       $('c2-undo').disabled = hi[p] === 0; $('c2-redo').disabled = hi[p] === hist[p].length - 1;
       apply3d();
     }
-    function commit2(k, v){
+    var lastType = null;
+    function commit2(k, v, typing){
       var p = cur; if (st[p][k] === v) return;
       st[p][k] = v;
-      hist[p] = hist[p].slice(0, hi[p] + 1); hist[p].push(JSON.stringify(st[p]));
+      hist[p] = hist[p].slice(0, hi[p] + 1);
+      if (typing && lastType === p + k && hist[p].length > 1) hist[p].pop();
+      lastType = typing ? p + k : null;
+      hist[p].push(JSON.stringify(st[p]));
       if (hist[p].length > 51) hist[p].shift();
       hi[p] = hist[p].length - 1; render2();
     }
     function step2(d){
       var p = cur, n = hi[p] + d; if (n < 0 || n >= hist[p].length) return;
-      hi[p] = n; st[p] = JSON.parse(hist[p][n]); render2();
+      hi[p] = n; st[p] = JSON.parse(hist[p][n]); lastType = null; render2();
     }
     function open(p){
       cur = p;
-      if (!st[p]){ st[p] = {}; P[p].groups.forEach(function(g){ st[p][g.key] = g.opts[0].id; }); hist[p] = [JSON.stringify(st[p])]; hi[p] = 0; }
+      if (!st[p]){ st[p] = {}; P[p].groups.forEach(function(g){ st[p][g.key] = initial(g); }); hist[p] = [JSON.stringify(st[p])]; hi[p] = 0; }
       $('cfg2').setAttribute('aria-labelledby', P[p].tab);
       build(p);
       mv.setAttribute('alt', P[p].alt);
@@ -1459,6 +1617,22 @@ model-viewer.hero-mv.mv-ready{opacity:1}
       if (navigator.clipboard) navigator.clipboard.writeText(link).then(done, done); else done();
     });
 
+    /* proof line under the configurator, one per tab */
+    var PROOF = {
+      sofa: { b:'DFS reported a 112% conversion lift', t:' after adding 3D and AR to its sofas.', s:'Vertebrae case study', u:'https://www.casestudies.com/company/vertebrae/case-study/augmented-reality-inspires-purchasing-confidence-in-dfs-shoppers' },
+      ring: { b:'Jewelers such as Lindsey Scoggins Studio', t:' sell rings with this same builder: shape, setting, band, metal, stone.', s:'Threekit story', u:'https://www.threekit.com/blog/bigcommerce-digital-configurator-highlight-lindsey-scoggins-studio' },
+      sneaker: { b:'Rollie Nation reported 39% more conversions', t:' after adding 3D and AR to its sneakers.', s:'CGTrader case study', u:'https://www.cgtrader.com/blog/rollie-nation' },
+      bike: { b:'A premium bike brand saw a 34% conversion lift', t:' from its 3D bike configurator, built by the agency Mindnow.', s:'Mindnow case study', u:'https://www.50pros.com/agency/mindnow-ag/case-study/an-award-winning-3d-bike-configurator-that-lifted-conversion-by-34' },
+      lamp: { b:'Molto Luce sells over 5 million lamp combinations', t:' from one 3D configurator, with rules that hide the ones that can\'t be ordered.', s:'Combeenation case study', u:'https://www.combeenation.com/en/case-studies/lamp-configurator/' },
+      hp:   { b:'Shopify reports 94% more conversions', t:' on average for merchants who add 3D, compared with photos alone.', s:'Shopify', u:'https://www.shopify.com/blog/3d-model-products' }
+    };
+    function proof(k){
+      var d = PROOF[k], el = $('cfg-proof'); if (!d || !el) return;
+      el.textContent = '';
+      var b = document.createElement('b'); b.textContent = d.b; el.appendChild(b);
+      el.appendChild(document.createTextNode(d.t + ' '));
+      var a = document.createElement('a'); a.href = d.u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Source: ' + d.s; el.appendChild(a);
+    }
     /* tabs */
     var tabs = [].slice.call(document.querySelectorAll('.cfg-tab'));
     function select(t, focus){
@@ -1466,7 +1640,9 @@ model-viewer.hero-mv.mv-ready{opacity:1}
       var p = t.dataset.p;
       $('cfg').hidden = !!p; $('cfg2').hidden = !p;
       if (p) open(p);
-      if (focus) t.focus();
+      proof(p || 'hp');
+      var row = t.parentNode; if (row.scrollWidth > row.clientWidth) row.scrollTo({ left: t.offsetLeft - (row.clientWidth - t.offsetWidth) / 2, behavior: 'smooth' });
+      if (focus) t.focus({ preventScroll: true });
     }
     tabs.forEach(function(t, i){
       t.addEventListener('click', function(){ select(t); });
@@ -1476,7 +1652,7 @@ model-viewer.hero-mv.mv-ready{opacity:1}
         if (!d) return; e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true);
       });
     });
-    open('sofa');  /* default tab: the sofa (top product in the research) */
+    open('sofa'); proof('sofa');  /* default tab: the sofa (top product in the research) */
   })();
   })();
 })();
@@ -1519,13 +1695,13 @@ model-viewer.hero-mv.mv-ready{opacity:1}
   /* section themes */
   var MAP = {
     dark: {},
-    mixed: { compare:'alt', uses:'lt', specs:'alt', faq:'lt' },
-    light: { hotspots:'lt', chapters:'alt', share:'lt', compare:'alt', uses:'lt', specs:'alt', faq:'lt' }
+    mixed: { compare:'alt', results:'lt', uses:'lt', specs:'alt', faq:'lt' },
+    light: { hotspots:'lt', chapters:'alt', share:'lt', compare:'alt', results:'lt', uses:'lt', specs:'alt', faq:'lt' }
   };
   var secPick = document.getElementById('sec-pick');
   function theme(mode, save){
     if (!MAP[mode]) mode = 'mixed';
-    ['hotspots','chapters','share','compare','uses','specs','faq'].forEach(function(id){
+    ['hotspots','chapters','share','compare','results','uses','specs','faq'].forEach(function(id){
       var el = document.getElementById(id); if (!el) return;
       var t = MAP[mode][id];
       el.classList.toggle('lt', !!t); el.classList.toggle('alt', t === 'alt');
