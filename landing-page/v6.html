@@ -677,6 +677,36 @@ model-viewer.hero-mv.mv-ready{opacity:1}
 @media (prefers-reduced-motion: reduce){.v2 .scn{transition:none}.v2 .scn:hover{transform:none}.v2 .scn-flash{animation:none;box-shadow:0 0 0 3px rgba(20,110,245,.5)}}
 .v2 .grp[hidden]{display:none}
 .v2 .grp:has(+ .grp[hidden]:last-child){border-bottom:0}
+#glance{position:relative;background:radial-gradient(60% 55% at 50% 50%,rgba(20,110,245,.16),transparent 70%),var(--bg);padding-block:clamp(72px,9vw,128px) clamp(56px,6vw,88px);border-bottom:1px solid rgba(255,255,255,.09);overflow:hidden}
+#glance::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.06) 1px,transparent 1.2px);background-size:22px 22px;pointer-events:none}
+#glance .gl-title{text-align:center;font-size:clamp(34px,4.6vw,56px);line-height:1.04;letter-spacing:-.035em;margin:0}
+#glance .gl-sub{text-align:center;color:var(--muted);margin:14px auto 0;max-width:46ch;font-size:clamp(16px,1.5vw,18px)}
+#glance .gl-map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px) minmax(0,1fr);gap:28px clamp(36px,6vw,96px);align-items:center;margin-top:clamp(36px,5vw,60px)}
+#glance .gl-col{display:flex;flex-direction:column;gap:20px;position:relative;z-index:1}
+#glance .gl-card{background:rgba(17,19,24,.88);border:1px solid #2a2e36;border-radius:20px;padding:20px 22px;backdrop-filter:blur(6px)}
+#glance .gl-h{display:flex;gap:14px;align-items:center}
+#glance .gl-ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(20,110,245,.14);border:1px solid rgba(77,148,255,.35);color:#7fb2ff}
+#glance .gl-h b{display:block;font-size:18px;letter-spacing:-.01em}
+#glance .gl-h small{display:block;color:var(--muted);font-size:14px}
+#glance .gl-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+#glance .gl-pills li{font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px;background:rgba(77,148,255,.08);border:1px solid rgba(77,148,255,.28);color:#dfe9ff}
+#glance .gl-hub{position:relative;z-index:1;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;padding:28px;background:radial-gradient(circle at 50% 35%,#1d5fd0,#0b2f73 70%);box-shadow:0 0 0 14px rgba(20,110,245,.08),0 0 0 15px rgba(77,148,255,.22),0 0 0 40px rgba(20,110,245,.05),0 0 90px rgba(20,110,245,.45)}
+#glance .gl-hub svg{color:#fff;margin:0 auto 10px;display:block}
+#glance .gl-hub b{display:block;font-size:clamp(20px,2vw,26px);line-height:1.1;letter-spacing:-.02em;color:#fff}
+#glance .gl-hub span{display:block;margin-top:8px;font-size:14px;color:#cfe0ff}
+#glance .gl-lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+#glance .gl-lines path{fill:none;stroke:rgba(77,148,255,.55);stroke-width:1.5}
+#glance .gl-lines circle{fill:#7fb2ff}
+#glance.lt{background:radial-gradient(60% 55% at 50% 50%,rgba(20,110,245,.10),transparent 70%),#f3f6fc;border-bottom-color:var(--line);color:var(--text)}
+#glance.lt::before{background-image:radial-gradient(rgba(20,110,245,.14) 1px,transparent 1.2px)}
+#glance.lt .gl-card{background:rgba(255,255,255,.94);border-color:#dfe4ec;box-shadow:0 1px 2px rgba(16,24,40,.04),0 12px 32px -18px rgba(16,24,40,.18)}
+#glance.lt .gl-ic{background:rgba(20,110,245,.08);border-color:rgba(20,110,245,.25);color:#146ef5}
+#glance.lt .gl-pills li{background:rgba(20,110,245,.06);border-color:rgba(20,110,245,.22);color:#0f3f8f}
+#glance.lt .gl-hub{background:radial-gradient(circle at 50% 35%,#2a7bff,#0b4fc4 70%);box-shadow:0 0 0 14px rgba(20,110,245,.07),0 0 0 15px rgba(20,110,245,.22),0 0 0 40px rgba(20,110,245,.04),0 24px 70px -10px rgba(20,110,245,.45)}
+#glance.lt .gl-hub span{color:#dce9ff}
+#glance.lt .gl-lines path{stroke:rgba(20,110,245,.45)}
+#glance.lt .gl-lines circle{fill:#146ef5}
+@media (max-width:900px){#glance .gl-map{grid-template-columns:minmax(0,1fr)}#glance .gl-hub{order:-1;width:min(210px,60vw);margin:0 auto 12px;padding:20px}#glance .gl-hub b{font-size:20px}#glance .gl-hub span{font-size:13px}#glance .gl-pills{margin-bottom:0}#glance .gl-lines{display:none}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a WooCommerce product configurator?", "acceptedAnswer": {"@type": "Answer", "text": "A plugin that lets shoppers choose options such as color, material, parts or personalization on the product page and see the result before buying. A 3D configurator renders those choices on an interactive 3D model instead of swapping photos."}}, {"@type": "Question", "name": "Do I need a separate 3D model for each color or variation?", "acceptedAnswer": {"@type": "Answer", "text": "No. Upload one model and configure how each variation changes it. A variation can still use its own model if the shape is different."}}, {"@type": "Question", "name": "Which 3D file formats are supported?", "acceptedAnswer": {"@type": "Answer", "text": "GLB and glTF for the product model, and USDZ for AR on iPhone and iPad. Models compressed with Draco, Meshopt and KTX2 textures load, and the decoders are bundled with the plugin."}}, {"@type": "Question", "name": "Does AR work on iPhone without a USDZ file?", "acceptedAnswer": {"@type": "Answer", "text": "iPhone and iPad need a USDZ file for each product, unless the “AR of the configured product” module is on. Android uses the GLB, and desktop visitors get a QR code to open AR on their phone."}}, {"@type": "Question", "name": "Can options change the price?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. With the Option pricing module on, each color, part, option or decal area can add a fixed amount or a percentage, with an optional sale price. The cart price is recalculated on the server."}}, {"@type": "Question", "name": "Will a 3D viewer slow down my product pages?", "acceptedAnswer": {"@type": "Answer", "text": "By default the viewer shows a light poster image and only loads the 3D model when the shopper clicks. The 3D engine only loads on pages that use it."}}, {"@type": "Question", "name": "Does it work with my theme and page builder?", "acceptedAnswer": {"@type": "Answer", "text": "It works on standard WooCommerce product pages, with a block for block themes and an Elementor widget. A shortcode places the viewer anywhere else."}}, {"@type": "Question", "name": "Is it a WordPress product configurator or WooCommerce only?", "acceptedAnswer": {"@type": "Answer", "text": "It is built for WooCommerce products. For 3D models on regular WordPress pages, use the <a href=\"https://bplugins.com/products/3d-viewer/\">3D Viewer plugin</a> by bPlugins."}}, {"@type": "Question", "name": "How do I buy it?", "acceptedAnswer": {"@type": "Answer", "text": "It’s included in every 3D Viewer Pro plan (single site, 3 sites or unlimited). Buy any Pro plan on the <a href=\"https://bplugins.com/products/3d-viewer/pricing/\">3D Viewer pricing page</a> and the configurator comes with it."}}, {"@type": "Question", "name": "Does it work with grouped or external products?", "acceptedAnswer": {"@type": "Answer", "text": "No. It supports simple and variable products."}}]}</script>
 </head>
@@ -891,6 +921,18 @@ model-viewer.hero-mv.mv-ready{opacity:1}
     </div>
   </section>
   </div>
+  <section id="glance" aria-labelledby="gl-title">
+    <div class="wrap">
+      <h2 class="gl-title" id="gl-title">The configurator at a glance</h2>
+      <p class="gl-sub">What it works with, what shoppers can do, and what reaches your orders.</p>
+      <div class="gl-map" id="gl-map">
+        <svg class="gl-lines" id="gl-lines" aria-hidden="true"></svg>
+        <div class="gl-col"><div class="gl-card" data-side="l"><div class="gl-h"><span class="gl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/></svg></span><span><b>Works with</b><small>Your site and store</small></span></div><ul class="gl-pills"><li>WordPress 6.2+</li><li>WooCommerce 7.0+</li><li>HPOS</li><li>Cart and Checkout blocks</li><li>Block themes</li><li>Elementor</li><li>Shortcode</li></ul></div><div class="gl-card" data-side="l"><div class="gl-h"><span class="gl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg></span><span><b>File types</b><small>3D model formats</small></span></div><ul class="gl-pills"><li>GLB</li><li>glTF</li><li>USDZ</li><li>Draco</li><li>Meshopt</li><li>KTX2</li></ul></div><div class="gl-card" data-side="l"><div class="gl-h"><span class="gl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg></span><span><b>Placements</b><small>Where the 3D shows</small></span></div><ul class="gl-pills"><li>Main image</li><li>Gallery slide</li><li>View in 3D popup</li><li>3D View tab</li><li>Shortcode</li></ul></div></div>
+        <div class="gl-hub" id="gl-hub"><div><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l8-4 8 4v10l-8 4-8-4z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg><b>3D Product Configurator</b><span>for WooCommerce, by bPlugins</span></div></div>
+        <div class="gl-col"><div class="gl-card" data-side="r"><div class="gl-h"><span class="gl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span><span><b>Devices</b><small>Where shoppers view it</small></span></div><ul class="gl-pills"><li>iPhone and iPad</li><li>Android</li><li>Desktop with QR code</li></ul></div><div class="gl-card" data-side="r"><div class="gl-h"><span class="gl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></svg></span><span><b>Shoppers can</b><small>What they customise</small></span></div><ul class="gl-pills"><li>Recolour parts</li><li>Show or hide parts</li><li>Pick options</li><li>Add text</li><li>Add images</li><li>View in AR</li><li>Share the design</li></ul></div><div class="gl-card" data-side="r"><div class="gl-h"><span class="gl-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></span><span><b>Pricing and orders</b><small>What you get paid for</small></span></div><ul class="gl-pills"><li>Fixed or % prices</li><li>Sale prices</li><li>Live total</li><li>Every choice on the order</li><li>3D preview</li><li>Snapshot</li></ul></div></div>
+      </div>
+    </div>
+  </section>
   <section class="sec" id="hotspots">
     <div class="wrap">
       <div class="sec-head rise">
@@ -1755,12 +1797,12 @@ model-viewer.hero-mv.mv-ready{opacity:1}
   var MAP = {
     dark: {},
     mixed: { compare:'alt', results:'lt', uses:'lt', specs:'alt', faq:'lt' },
-    light: { hotspots:'lt', chapters:'alt', share:'lt', compare:'alt', results:'lt', uses:'lt', specs:'alt', faq:'lt' }
+    light: { glance:'lt', hotspots:'lt', chapters:'alt', share:'lt', compare:'alt', results:'lt', uses:'lt', specs:'alt', faq:'lt' }
   };
   var secPick = document.getElementById('sec-pick');
   function theme(mode, save){
     if (!MAP[mode]) mode = 'mixed';
-    ['hotspots','chapters','share','compare','results','uses','specs','faq'].forEach(function(id){
+    ['glance','hotspots','chapters','share','compare','results','uses','specs','faq'].forEach(function(id){
       var el = document.getElementById(id); if (!el) return;
       var t = MAP[mode][id];
       el.classList.toggle('lt', !!t); el.classList.toggle('alt', t === 'alt');
@@ -1773,6 +1815,30 @@ model-viewer.hero-mv.mv-ready{opacity:1}
   theme(m0 || 'mixed', false);
   secPick.addEventListener('change', function(){ theme(secPick.value, true); });
 })();
+</script>
+<script>
+{
+  const map = document.getElementById('gl-map'), svg = document.getElementById('gl-lines'), hub = document.getElementById('gl-hub');
+  const NS = 'http://www.w3.org/2000/svg';
+  function draw(){
+    svg.textContent = '';
+    if (getComputedStyle(svg).display === 'none') return;
+    const m = map.getBoundingClientRect(), h = hub.getBoundingClientRect();
+    const cx = h.left + h.width / 2 - m.left, cy = h.top + h.height / 2 - m.top, r = h.width / 2 + 6;
+    map.querySelectorAll('.gl-card').forEach(function(c){
+      const b = c.getBoundingClientRect(), left = c.dataset.side === 'l';
+      const x1 = (left ? b.right : b.left) - m.left, y1 = b.top + b.height / 2 - m.top;
+      const a = Math.atan2(y1 - cy, x1 - cx), x2 = cx + r * Math.cos(a), y2 = cy + r * Math.sin(a);
+      const mx = (x1 + x2) / 2;
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M' + x1 + ' ' + y1 + ' C' + mx + ' ' + y1 + ' ' + mx + ' ' + y2 + ' ' + x2 + ' ' + y2);
+      svg.appendChild(p);
+      [[x1, y1, 4], [x2, y2, 3.5]].forEach(function(d){ const o = document.createElementNS(NS, 'circle'); o.setAttribute('cx', d[0]); o.setAttribute('cy', d[1]); o.setAttribute('r', d[2]); svg.appendChild(o); });
+    });
+  }
+  const glRO = new ResizeObserver(draw); glRO.observe(map);
+  if (document.fonts) document.fonts.ready.then(draw);
+}
 </script>
 </body>
 </html>
